@@ -1,0 +1,1026 @@
+
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lectura en Chile | Cuando cerrar las brechas no significa avanzar</title>
+<style>
+/* LECTURA EN CHILE
+   Identidad visual y diseño editorial */
+
+:root {
+    --beige: #E5CEB1;
+    --rojo: #C81F32;
+    --marfil: #FDFDF2;
+    --coral: #F07872;
+    --burdeos: #702C36;
+    --texto: #292522;
+    --gris: #6C6560;
+}
+
+/* CONFIGURACIÓN GENERAL */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 110px;
+}
+
+body {
+    margin: 0;
+    background: var(--marfil);
+    color: var(--texto);
+    font-family: "DejaVu Sans", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+h1, h2, h3 {
+    font-family: "Liberation Serif", Georgia, serif;
+    line-height: 1.15;
+    color: var(--burdeos);
+}
+
+h2 {
+    font-size: clamp(32px, 5vw, 52px);
+    margin: 15px 0 30px;
+}
+
+h3 {
+    font-size: 29px;
+    margin: 35px 0 20px;
+}
+
+p {
+    margin: 0 0 22px;
+}
+
+a {
+    color: var(--burdeos);
+    text-underline-offset: 4px;
+}
+
+a:hover {
+    color: var(--rojo);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button, select {
+    font-family: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--rojo);
+    outline-offset: 4px;
+}
+
+/* NAVEGACIÓN */
+
+.encabezado {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--marfil);
+    border-bottom: 1px solid var(--beige);
+}
+
+.navegacion {
+    max-width: 1300px;
+    margin: auto;
+    padding: 16px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.marca {
+    font-family: Georgia, serif;
+    font-weight: bold;
+    font-size: 23px;
+    text-decoration: none;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.menu a {
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* PORTADA */
+
+.portada {
+    min-height: 85vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--beige);
+}
+
+.portada-contenido {
+    padding: 65px 45px;
+    align-self: center;
+    text-align: center;
+}
+
+.portada .logo {
+    width: 110px;
+    max-height: 110px;
+    object-fit: contain;
+    margin: 0 auto 25px;
+}
+
+.portada h1 {
+    font-size: clamp(48px, 6vw, 90px);
+    margin: 15px 0;
+    color: var(--burdeos);
+    letter-spacing: -2px;
+}
+
+.portada h2 {
+    font-size: clamp(26px, 3vw, 40px);
+    font-weight: normal;
+    margin: 0 auto 25px;
+}
+
+.portada-imagen {
+    min-height: 100%;
+    overflow: hidden;
+}
+
+.portada-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.bajada {
+    max-width: 620px;
+    margin: 0 auto 25px;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.autoras {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+/* BOTONES */
+
+.botones {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.boton {
+    display: inline-block;
+    padding: 13px 23px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background 0.2s ease;
+}
+
+.boton.principal {
+    background: var(--rojo);
+    color: white;
+    border: 1px solid var(--rojo);
+}
+
+.boton.principal:hover {
+    background: var(--burdeos);
+}
+
+.boton.secundario {
+    border: 1px solid var(--burdeos);
+    color: var(--burdeos);
+}
+
+.boton.secundario:hover {
+    background: var(--burdeos);
+    color: white;
+}
+
+/* CUERPO DEL REPORTAJE */
+
+.capitulo {
+    max-width: 1100px;
+    margin: auto;
+    padding: 75px 30px;
+}
+
+.capitulo > h2,
+.capitulo > h3,
+.capitulo > p,
+.texto-periodistico {
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.etiqueta {
+    display: block;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--rojo);
+}
+
+.capitulo > .etiqueta {
+    max-width: 760px;
+    margin: auto;
+}
+
+.texto-periodistico {
+    font-size: 17px;
+    line-height: 1.85;
+}
+
+.destacado {
+    background: #F3E7D8;
+    max-width: none;
+    padding-left: max(25px, calc((100% - 1040px) / 2));
+    padding-right: max(25px, calc((100% - 1040px) / 2));
+}
+
+/* GRÁFICOS */
+
+.contenedor-grafico {
+    width: 100%;
+    margin: 40px auto;
+    padding: 25px;
+    background: white;
+    border: 1px solid #DDD4C9;
+    border-radius: 6px;
+    overflow-x: auto;
+}
+
+.vega-embed {
+    width: 100%;
+    max-width: 100%;
+}
+
+figcaption,
+.nota,
+.fuente {
+    font-size: 12px;
+    color: var(--gris);
+    line-height: 1.6;
+}
+
+figcaption {
+    margin-top: 18px;
+}
+
+.nota {
+    text-align: center;
+}
+
+.controles {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.selector {
+    border: 1px solid var(--burdeos);
+    border-radius: 4px;
+    padding: 12px 20px;
+    background: transparent;
+    color: var(--burdeos);
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.selector.activo,
+.selector:hover {
+    background: var(--burdeos);
+    color: white;
+}
+
+.vega-bindings {
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.vega-bindings select {
+    padding: 8px 12px;
+    border: 1px solid var(--beige);
+    background: var(--marfil);
+    border-radius: 4px;
+}
+
+/* RECUADROS EXPLICATIVOS */
+
+.recuadro {
+    max-width: 760px;
+    margin: 40px auto;
+    padding: 28px 32px;
+    background: #F3E7D8;
+    border-left: 4px solid var(--rojo);
+}
+
+.recuadro h3 {
+    margin-top: 0;
+    font-size: 26px;
+}
+
+.recuadro p {
+    font-size: 15px;
+}
+
+.recuadro p:last-child {
+    margin-bottom: 0;
+}
+
+/* QUINTILES */
+
+.quintiles {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    margin: 35px auto 15px;
+    max-width: 850px;
+}
+
+.quintil {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+    padding: 25px 5px;
+    border-radius: 3px;
+}
+
+.quintil strong {
+    font-family: Georgia, serif;
+    font-size: 30px;
+}
+
+.quintil span {
+    font-size: 15px;
+}
+
+.quintil small {
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.quintil:nth-child(1) {
+    background: #E5CEB1;
+    color: var(--burdeos);
+}
+
+.quintil:nth-child(2) {
+    background: #DDB29C;
+    color: var(--burdeos);
+}
+
+.quintil:nth-child(3) {
+    background: #F07872;
+    color: var(--texto);
+}
+
+.quintil:nth-child(4) {
+    background: #C81F32;
+    color: white;
+}
+
+.quintil:nth-child(5) {
+    background: #702C36;
+    color: white;
+}
+
+/* RUTAS DE LECTURA */
+
+.rutas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 40px auto 0;
+    max-width: 850px;
+}
+
+.ruta {
+    display: block;
+    padding: 30px;
+    background: var(--marfil);
+    border: 1px solid var(--beige);
+    text-decoration: none;
+    transition: transform 0.2s ease;
+}
+
+.ruta:hover {
+    transform: translateY(-4px);
+    border-color: var(--rojo);
+}
+
+.ruta span {
+    font-family: Georgia, serif;
+    font-size: 42px;
+    font-weight: bold;
+    color: var(--rojo);
+}
+
+.ruta h3 {
+    margin: 8px 0;
+}
+
+.ruta p {
+    font-size: 14px;
+    margin: 0;
+}
+
+/* CIFRAS DESTACADAS */
+
+.cifras-destacadas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    max-width: 760px;
+    margin: 35px auto;
+}
+
+.cifra {
+    padding: 25px;
+    text-align: center;
+    border-top: 3px solid var(--rojo);
+    background: #F3E7D8;
+}
+
+.cifra strong {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 65px;
+    line-height: 1.2;
+    color: var(--burdeos);
+}
+
+.cifra span {
+    font-size: 14px;
+}
+
+.dato-grande {
+    text-align: center;
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 35px 20px;
+    border-top: 2px solid var(--rojo);
+    border-bottom: 2px solid var(--rojo);
+}
+
+.dato-grande strong {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: clamp(45px, 9vw, 100px);
+    color: var(--rojo);
+    line-height: 1.1;
+    margin-bottom: 15px;
+}
+
+.dato-grande p {
+    max-width: 550px;
+    margin: auto;
+    font-size: 19px;
+}
+
+/* FOTOGRAFÍAS */
+
+.pausa-visual {
+    margin: 0;
+    width: 100%;
+}
+
+.pausa-visual img {
+    width: 100%;
+    height: clamp(260px, 45vw, 550px);
+    object-fit: cover;
+    object-position: center;
+}
+
+/* NIVELES DE COMPRENSIÓN */
+
+.niveles-lectura {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 35px auto;
+}
+
+.nivel {
+    padding: 25px;
+    background: var(--marfil);
+    border: 1px solid var(--beige);
+    border-radius: 4px;
+}
+
+.nivel strong {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 24px;
+    margin-bottom: 15px;
+    color: var(--burdeos);
+}
+
+.nivel p {
+    font-size: 14px;
+    margin: 0;
+}
+
+.nivel.umbral {
+    background: var(--burdeos);
+    color: var(--marfil);
+}
+
+.nivel.umbral strong {
+    color: var(--marfil);
+}
+
+/* PICTOGRAMA */
+
+#pictogramas-nivel-dos {
+    max-width: 550px;
+    margin: 30px auto;
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 7px;
+}
+
+.persona {
+    color: #BDB1A5;
+    text-align: center;
+}
+
+.persona.afectada {
+    color: var(--rojo);
+}
+
+.persona svg {
+    width: 100%;
+    max-width: 32px;
+    height: auto;
+}
+
+/* CONCLUSIÓN */
+
+.conclusion {
+    max-width: none;
+    background: var(--burdeos);
+    color: var(--marfil);
+    padding-left: max(25px, calc((100% - 1040px) / 2));
+    padding-right: max(25px, calc((100% - 1040px) / 2));
+}
+
+.conclusion h2,
+.conclusion h3,
+.conclusion a {
+    color: var(--marfil);
+}
+
+.conclusion .etiqueta {
+    color: var(--beige);
+}
+
+.dimensiones {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 40px 0;
+}
+
+.dimensiones > div {
+    padding: 25px;
+    border: 1px solid var(--beige);
+    text-align: center;
+}
+
+.dimensiones span {
+    font-family: Georgia, serif;
+    font-size: 40px;
+    color: var(--beige);
+}
+
+.dimensiones h3 {
+    font-size: 25px;
+    margin: 10px 0 15px;
+}
+
+.dimensiones p {
+    font-size: 14px;
+    margin: 0;
+}
+
+.frase-final {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    line-height: 1.5;
+    padding-top: 25px;
+    border-top: 1px solid var(--beige);
+}
+
+/* METODOLOGÍA */
+
+.metodologia {
+    max-width: 900px;
+}
+
+.metodologia details {
+    border-bottom: 1px solid var(--beige);
+    padding: 20px 0;
+}
+
+.metodologia summary {
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    color: var(--burdeos);
+}
+
+.metodologia details[open] summary {
+    margin-bottom: 20px;
+}
+
+.metodologia details p,
+.metodologia details li {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.metodologia details a {
+    overflow-wrap: anywhere;
+}
+
+/* PIE DE PÁGINA */
+
+.pie-pagina {
+    text-align: center;
+    background: var(--beige);
+    padding: 50px 20px;
+    color: var(--burdeos);
+}
+
+.pie-pagina .logo {
+    width: 75px;
+    margin: 0 auto 20px;
+}
+
+.pie-pagina h3 {
+    margin: 0 0 20px;
+}
+
+.pie-pagina p {
+    font-size: 13px;
+    margin: 4px 0;
+}
+
+.pie-pagina a {
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 13px;
+}
+
+/* DISEÑO PARA CELULARES */
+
+@media (max-width: 700px) {
+
+    body {
+        font-size: 16px;
+    }
+
+    .navegacion {
+        flex-direction: column;
+        gap: 8px;
+        padding: 12px 15px;
+    }
+
+    .menu {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .menu a {
+        font-size: 11px;
+    }
+
+    .portada {
+        grid-template-columns: 1fr;
+    }
+
+    .portada-contenido {
+        padding: 45px 20px;
+    }
+
+    .portada-imagen {
+        height: 300px;
+    }
+
+    .capitulo {
+        padding: 55px 20px;
+    }
+
+    .texto-periodistico {
+        font-size: 16px;
+    }
+
+    .contenedor-grafico {
+        padding: 12px;
+        margin: 25px auto;
+    }
+
+    .recuadro {
+        padding: 20px;
+    }
+
+    .rutas,
+    .niveles-lectura,
+    .dimensiones {
+        grid-template-columns: 1fr;
+    }
+
+    .quintil {
+        padding: 15px 3px;
+    }
+
+    .quintil strong {
+        font-size: 20px;
+    }
+
+    .quintil span {
+        font-size: 12px;
+    }
+
+    .quintil small {
+        font-size: 9px;
+        overflow-wrap: anywhere;
+    }
+
+    .cifra {
+        padding: 15px;
+    }
+
+    .cifra strong {
+        font-size: 45px;
+    }
+
+    .dato-grande p {
+        font-size: 16px;
+    }
+
+    #pictogramas-nivel-dos {
+        gap: 4px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+}
+
+.relato{max-width:1000px;margin:auto;padding:65px 24px}.relato h2{max-width:780px}.dato{max-width:780px;margin:36px auto;padding:24px;border-top:2px solid var(--burdeos);border-bottom:1px solid var(--beige)}.dato h3{margin:0 0 8px;font-size:clamp(23px,4vw,32px)}.subdato,figcaption{font-size:13px;color:var(--gris);line-height:1.5}.dato svg{width:100%;height:auto;display:block}.quintiles{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:720px;margin:24px auto 0}.quintiles div{background:var(--beige);text-align:center;padding:14px 4px;border-radius:5px}.quintiles strong,.quintiles span{display:block}.quintiles .foco{background:var(--burdeos);color:white}.extremos{display:flex;justify-content:space-between;max-width:720px;margin:0 auto 24px;font-size:13px}.impacto{max-width:740px;margin:28px auto;text-align:center;padding:24px;background:#f3e5d4}.impacto strong{font-family:Georgia,serif;font-size:clamp(34px,7vw,70px);color:var(--burdeos);line-height:1.2}.impacto p{margin:10px 0 0}.personas{display:flex;justify-content:center;gap:6px;color:#b9aaa0;font-size:clamp(16px,4vw,30px)}.personas .activo{color:var(--rojo)}.foto-relato img{width:100%;max-height:420px;object-fit:cover}.grupo{margin:20px 0}.fila{display:grid;grid-template-columns:50px 1fr 65px;gap:8px;align-items:center;font-size:14px;margin:6px 0}.pista{height:22px;background:#eee5da}.pista div{height:100%}.explora{max-width:720px;margin:20px auto}.explora table{width:100%;border-collapse:collapse}.explora td,.explora th{padding:8px;border-bottom:1px solid var(--beige);text-align:center}.explora tr:nth-child(3){background:#f3e5d4}@media(max-width:600px){.relato{padding:40px 16px}.dato{padding:14px 0}.menu{gap:8px;flex-wrap:wrap}.fila{grid-template-columns:42px 1fr 55px}.quintiles div{padding:8px 2px}}
+.frase-clave{font-family:Georgia,serif;font-size:clamp(25px,4vw,40px);line-height:1.3;color:#702C36;margin:40px 0;padding:24px 0;border-top:1px solid #d9c8b9;border-bottom:1px solid #d9c8b9}.cuadriculas{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,5vw,45px);max-width:480px;margin:24px auto}.cuadriculas strong{display:block;font-size:clamp(25px,5vw,45px);color:#702C36}.cuadricula{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}.cuadricula i{aspect-ratio:1;background:#ded5ca;border-radius:2px}.cuadricula .lleno{background:#C81F32}.comparaciones{max-width:720px;margin:28px auto;padding:20px 0;border-block:1px solid #d9c8b9}.comparaciones div{padding:16px 0;border-bottom:1px solid #d9c8b9}.comparaciones strong{display:block;color:#702C36;font-size:clamp(24px,5vw,40px)}.comparaciones small{display:block;margin-top:12px}.dato svg text{font-family:Arial,sans-serif}
+body{background:#fffdf9;color:#292522}.encabezado{position:static;box-shadow:none}.portada{background:#fffdf9;min-height:0}.portada-contenido{padding:55px 7vw}.portada .logo{max-width:95px}.portada-imagen img{object-fit:cover}.relato{max-width:850px;padding:30px 24px;background:transparent!important;border:0!important;box-shadow:none!important}.relato h2{margin:0 auto 20px;max-width:700px;text-align:left}.texto-periodistico{max-width:700px;margin:auto;line-height:1.8}.dato{border:0;padding:0;margin:32px auto;max-width:700px;background:transparent;box-shadow:none}.dato h3{font-size:23px}.quintiles{display:flex;gap:0;max-width:700px;border-bottom:2px solid #bba89b}.quintiles div{flex:1;background:transparent;border-radius:0}.quintiles .foco{background:transparent;color:#C81F32;border-bottom:4px solid #C81F32}.impacto{background:none;text-align:left;padding:0;max-width:700px;margin:35px auto}.impacto strong{font-size:76px}.comparaciones{border:0;max-width:700px}.comparaciones div{border:0;padding:8px 0}.frase-clave{border:0;padding:0;font-size:25px}.foto-relato{max-width:900px;margin:25px auto}.metodologia details{background:transparent;box-shadow:none;border-radius:0}.chart-hint{font:14px Arial,sans-serif;color:#702C36;min-height:2.5em;margin:8px 0}.dato circle[data-info]{cursor:pointer;stroke:transparent;stroke-width:14px;paint-order:stroke}.dato circle.selected,.dato circle:focus{stroke:#d8b4a7;stroke-width:7px;outline:none}.barras button{display:grid;grid-template-columns:48px 1fr 65px;align-items:center;gap:10px;width:100%;border:0;background:none;text-align:left;padding:12px 0;color:inherit;font:inherit;cursor:pointer}.barras i{display:block;width:calc(var(--valor)*2);height:24px;background:#C81F32}.barras button.selected i,.barras button:focus i{background:#702C36}.barras b{text-align:right}.dato svg{overflow:visible}@media(max-width:600px){.relato{padding:24px 18px}.portada-contenido{padding:30px 20px}.impacto strong{font-size:58px}}</style><style> .explorador{margin:16px 0 25px}.explorador label{display:inline-block;margin:0 16px 12px 0;font:15px Arial}.explorador select{font:inherit;background:#fffdf9;color:#292522;border:1px solid #bba89b;padding:6px}.explorador svg{width:100%;height:auto}.explorador .detalle{min-height:3em;font:15px Arial;line-height:1.5;color:#702C36}.explorador circle{cursor:pointer}.explorador circle:focus{stroke:#292522;stroke-width:3;outline:none} [hidden]{display:none!important}</style></head>
+<body>
+<header class="encabezado">
+<nav class="navegacion">
+<a class="marca" href="#inicio">Lectura en Chile</a>
+<div class="menu">
+<a href="#genero">El hallazgo</a>
+<a href="#habitos">Hábitos lectores</a>
+<a href="#metodologia">Metodología</a>
+</div>
+</nav>
+</header>
+<!-- PORTADA -->
+<section class="portada" id="inicio">
+<div class="portada-contenido">
+<img alt="Logo Lectura en Chile" class="logo" src="imagenes/logo.png"/>
+<span class="etiqueta">Educación · Investigación de datos</span>
+<h1>Lectura en Chile</h1>
+<h2>Cuando cerrar las brechas no significa avanzar</h2>
+<p class="bajada">La disminución de las desigualdades lectoras podría parecer una buena noticia. Sin embargo, los resultados de PISA revelan que parte de este acercamiento se debe al retroceso de quienes históricamente obtenían mejores resultados.</p>
+<p class="autoras">
+            Por Jacinta Bulnes y Sofía Martínez
+        </p>
+</div>
+<div class="portada-imagen">
+<img alt="Estudiantes en un espacio de lectura" src="imagenes/portada.jpg"/>
+</div>
+</section>
+<main id="historia"><section class="capitulo relato" id="contexto"><h2>¿Cómo está Chile en comprensión lectora?</h2><div class="texto-periodistico"><p>Mejorar la comprensión lectora ha sido una preocupación recurrente de las políticas públicas en Chile, desde las iniciativas del <a href="https://www.mineduc.cl/">Ministerio de Educación</a> hasta el <a href="https://plandelectura.cultura.gob.cl/">Plan Nacional de la Lectura, Escritura y Oralidad</a>. Comprender lo que leemos es fundamental para aprender, desenvolvernos en la vida cotidiana y participar en la sociedad.</p><p>Una herramienta para conocer el desempeño lector es PISA, una evaluación internacional de la OCDE que mide las competencias de jóvenes de 15 años. En lectura, evalúa su capacidad de comprender, utilizar y evaluar textos.</p><p>Aunque Chile ha avanzado desde su primera participación, los resultados de 2015 a 2022 muestran un retroceso.</p></div><figure class="dato"><h3>Chile perdió parte del avance lector alcanzado en 2015</h3><p class="subdato">Puntaje promedio nacional · 2015–2022</p><div id="respaldo-0"><svg aria-label="El puntaje baja de 459 en 2015 a 452 en 2018 y 448 en 2022" role="img" viewbox="0 0 420 220"><path d="M48 170 H390" stroke="#ded4ca"></path><text font-size="13" text-anchor="end" x="40" y="174">440</text><path d="M48 110 H390" stroke="#ded4ca"></path><text font-size="13" text-anchor="end" x="40" y="114">450</text><path d="M48 50 H390" stroke="#ded4ca"></path><text font-size="13" text-anchor="end" x="40" y="54">460</text><polyline fill="none" points="65,58.57472000000007 205,96.36469999999986 385,122.12624000000017" stroke="#C81F32" stroke-width="3"></polyline><circle aria-label="2015: 458,6 puntos" cx="65" cy="58.57472000000007" data-info="2015: 458,6 puntos" fill="#C81F32" r="8" role="button" tabindex="0"><title>2015: 458,6 puntos</title></circle><text font-size="17" font-weight="bold" text-anchor="middle" x="65" y="46.57472000000007">459</text><text font-size="14" text-anchor="middle" x="65" y="199">2015</text><circle aria-label="2018: 452,3 puntos" cx="205" cy="96.36469999999986" data-info="2018: 452,3 puntos" fill="#C81F32" r="8" role="button" tabindex="0"><title>2018: 452,3 puntos</title></circle><text font-size="17" font-weight="bold" text-anchor="middle" x="205" y="84.36469999999986">452</text><text font-size="14" text-anchor="middle" x="205" y="199">2018</text><circle aria-label="2022: 448,0 puntos" cx="385" cy="122.12624000000017" data-info="2022: 448,0 puntos" fill="#C81F32" r="8" role="button" tabindex="0"><title>2022: 448,0 puntos</title></circle><text font-size="17" font-weight="bold" text-anchor="middle" x="385" y="110.12624000000017">448</text><text font-size="14" text-anchor="middle" x="385" y="199">2022</text></svg><p aria-live="polite" class="chart-hint">Toca un punto o pasa el cursor para consultar su valor.</p></div><figcaption>Fuente: serie histórica PISA del repositorio. Puntajes redondeados.</figcaption></figure><div class="texto-periodistico"><p>En 2022, aproximadamente uno de cada tres estudiantes chilenos no alcanzaba el nivel 2, el umbral básico de comprensión lectora. Esto significa tener dificultades para realizar tareas como identificar la idea principal de un texto.</p><p>Sin embargo, en medio de este retroceso, encontramos algo que parecía ser una buena noticia.</p></div></section><section class="capitulo relato" id="brechas"><h2>Las brechas se están cerrando</h2><div class="texto-periodistico"><p>Históricamente, las mujeres han obtenido mejores resultados en comprensión lectora que los hombres. Lo mismo ocurre con los estudiantes de sectores socioeconómicos más favorecidos respecto de los menos favorecidos.</p><p>Al analizar PISA entre 2018 y 2022, descubrimos que algunas de estas diferencias se estaban reduciendo. Para entender cómo ocurrió, cruzamos el género con el contexto socioeconómico.</p><h3>¿Qué son los quintiles?</h3><p>Son cinco grupos de aproximadamente igual tamaño, ordenados según el índice socioeconómico de PISA (ESCS).</p></div><div class="quintiles"><div class=""><strong>Q1</strong><span>20%</span></div><div class=""><strong>Q2</strong><span>20%</span></div><div class="foco"><strong>Q3</strong><span>20%</span></div><div class=""><strong>Q4</strong><span>20%</span></div><div class=""><strong>Q5</strong><span>20%</span></div></div><div class="extremos"><span>Menos favorecidos</span><span>Más favorecidos</span></div><div class="texto-periodistico"><p>La brecha de género se redujo en magnitud en los cinco quintiles. Sin embargo, fue en el grupo intermedio, el quintil 3, donde encontramos el mayor cambio.</p></div></section><section class="capitulo relato" id="genero"><h2>Una brecha que se cierra, pero no todos avanzan</h2><div class="texto-periodistico"><p>En 2018, las mujeres del quintil 3 superaban a los hombres por casi 23 puntos en comprensión lectora. Cuatro años después, esa ventaja había desaparecido en los puntajes estimados.</p><p>Pero ¿cómo ocurrió?</p></div><figure class="dato"><h3>Mientras los hombres avanzaron, las mujeres retrocedieron</h3><p class="subdato">Puntajes medios de lectura · 2018 y 2022</p><div hidden="" id="respaldo-1"><svg aria-label="Visualización de los datos descritos en el título y texto" role="img" viewbox="0 0 640 310" xmlns="http://www.w3.org/2000/svg"><path d="M160 52 L480 177" fill="none" stroke="#C81F32" stroke-width="5"></path><path d="M160 233 L480 152" fill="none" stroke="#702C36" stroke-width="5"></path><circle aria-label="Mujeres · 2018: 461,4 puntos" cx="160" cy="52" data-info="Mujeres · 2018: 461,4 puntos" fill="#C81F32" r="8" role="button" tabindex="0"><title>Mujeres · 2018: 461,4 puntos</title></circle><text fill="#C81F32" font-size="22" text-anchor="end" x="148" y="57">461,4</text><circle aria-label="Mujeres · 2022: 445,7 puntos" cx="480" cy="177" data-info="Mujeres · 2022: 445,7 puntos" fill="#C81F32" r="8" role="button" tabindex="0"><title>Mujeres · 2022: 445,7 puntos</title></circle><text fill="#C81F32" font-size="22" text-anchor="start" x="492" y="182">445,7</text><circle aria-label="Hombres · 2018: 438,8 puntos" cx="160" cy="233" data-info="Hombres · 2018: 438,8 puntos" fill="#702C36" r="8" role="button" tabindex="0"><title>Hombres · 2018: 438,8 puntos</title></circle><text fill="#702C36" font-size="22" text-anchor="end" x="148" y="238">438,8</text><circle aria-label="Hombres · 2022: 448,8 puntos" cx="480" cy="152" data-info="Hombres · 2022: 448,8 puntos" fill="#702C36" r="8" role="button" tabindex="0"><title>Hombres · 2022: 448,8 puntos</title></circle><text fill="#702C36" font-size="22" text-anchor="start" x="492" y="157">448,8</text><text fill="#C81F32" font-size="19" text-anchor="end" x="145" y="29">Mujeres</text><text fill="#702C36" font-size="19" text-anchor="end" x="145" y="258">Hombres</text><text fill="#C81F32" font-size="20" text-anchor="middle" x="310" y="83">−15,7 puntos</text><text fill="#702C36" font-size="20" text-anchor="middle" x="320" y="230">+10,1 puntos</text><text fill="#292522" font-size="17" text-anchor="middle" x="160" y="292">2018</text><text fill="#292522" font-size="17" text-anchor="middle" x="480" y="292">2022</text></svg><p aria-live="polite" class="chart-hint">Toca un punto o pasa el cursor para consultar su valor.</p></div><div id="chart-puntajes"></div><figcaption>Fuente: elaboración propia a partir de las tablas PISA del repositorio.</figcaption></figure><div class="texto-periodistico"><p>Los hombres mejoraron su rendimiento, pero las mujeres perdieron casi 16 puntos. De hecho, las mujeres retrocedieron en los cinco quintiles, mientras los hombres mejoraron en cuatro.</p><p>En el quintil más favorecido, ambos grupos retrocedieron: los hombres perdieron 11,8 puntos y las mujeres 15,6. Así, la distancia entre los extremos socioeconómicos también se redujo en parte por la caída de quienes lideraban.</p></div></section><section class="capitulo relato" id="consecuencia"><h2>El problema detrás de los puntajes</h2><div class="texto-periodistico"><p>La caída del rendimiento femenino en el quintil intermedio tiene una expresión concreta: aumentó la proporción de estudiantes que no alcanza las competencias lectoras básicas.</p></div><figure class="dato"><h3>De una de cada cuatro a una de cada tres</h3><p class="subdato">Mujeres del Q3 bajo el nivel 2</p><div hidden="" id="respaldo-2"><div class="barras"><button data-info="2018: 24,7% de mujeres del Q3 bajo el nivel 2"><span>2018</span><i style="--valor:24.7%"></i><b>24,7%</b></button><button data-info="2022: 34,6% de mujeres del Q3 bajo el nivel 2"><span>2022</span><i style="--valor:34.6%"></i><b>34,6%</b></button></div><p aria-live="polite" class="chart-hint">Toca una barra o pasa el cursor para consultar el dato.</p></div><div id="chart-nivel2"></div><figcaption>Fuente: elaboración propia a partir de PISA.</figcaption></figure><div class="impacto"><strong>50%</strong><p>Cerca del 50% de los hombres del quintil socioeconómico más bajo no alcanzaba las competencias lectoras básicas en 2022.</p><p><small>Fuente: PISA 2022. Elaboración propia. Valor exacto: 49,8%.</small></p></div><div class="texto-periodistico"><p>Las desigualdades persisten, pero el deterioro también alcanza a quienes históricamente obtenían mejores resultados.</p><p>¿Es suficiente, entonces, abordar el problema lector únicamente desde las brechas de género y nivel socioeconómico?</p></div></section><div class="foto-relato"><img alt="Espacio de lectura" src="imagenes/lectura.jpg"/></div><section class="capitulo relato" id="habitos"><h2>Más allá de las brechas: nuestra relación con la lectura</h2><div class="texto-periodistico"><p>Para ampliar la mirada, analizamos las encuestas de comportamiento lector de 2014 y 2024. Entre las jóvenes de 15 a 19 años que leen libros por ocio y reportaron una cantidad válida, aumentó tanto la proporción de quienes leen muchos libros como la de quienes leen pocos.</p></div><div class="comparaciones"><p>Porcentaje de jóvenes lectoras por ocio · 2014 → 2024</p><div>Leen uno o dos libros al año<strong>27,6% → 35,7%</strong></div><div>Leen once libros o más al año<strong>6,0% → 16,9%</strong></div><small>Fuente: elaboración propia a partir de ECL 2014 y ENPCCL 2024.</small></div><div class="texto-periodistico"><p>Estos resultados muestran que ni siquiera dentro de un mismo grupo existen prácticas lectoras homogéneas. También encontramos que las dificultades de comprensión y concentración están presentes en distintos sectores socioeconómicos, aunque son más frecuentes en los menos favorecidos.</p></div><div class="texto-periodistico"><p>Aunque estas encuestas no siguen a los mismos estudiantes de PISA y no permiten explicar directamente la caída del rendimiento, plantean la necesidad de considerar dimensiones más profundas y estructurales en nuestra relación con la lectura.</p></div></section><section class="capitulo relato" id="cierre"><h2>Lo que esconden las brechas</h2><div class="texto-periodistico"><p>La disminución de las brechas de comprensión lectora en Chile no necesariamente refleja una mejora en los aprendizajes. Lo ocurrido en el quintil 3 muestra que parte de esta reducción responde al retroceso de quienes históricamente obtenían mejores resultados.</p><p>Más allá de las diferencias de género y nivel socioeconómico, los resultados apuntan a un problema de fondo: el deterioro de las competencias lectoras. Esto plantea la necesidad de examinar las condiciones estructurales en las que se desarrolla nuestra relación con la lectura.</p></div></section> <section class="capitulo metodologia" id="metodologia">
+<span class="etiqueta">Transparencia</span>
+<h2>Metodología y fuentes</h2>
+<p>
+            Esta investigación analiza tres dimensiones de la
+            desigualdad lectora: rendimiento escolar, hábitos
+            de lectura y dificultades lectoras declaradas.
+        </p>
+<details>
+<summary>Rendimiento escolar: PISA</summary>
+<p>
+                Utilizamos una base previamente procesada de resultados
+                chilenos de PISA correspondientes a 2012, 2015,
+                2018 y 2022. El contexto nacional utiliza la serie histórica del repositorio hasta 2022.
+            </p>
+<p>
+                A partir de sus estimaciones por sexo y quintil
+                socioeconómico, calculamos diferencias de puntaje,
+                variaciones entre mediciones y cambios en la
+                proporción de estudiantes bajo el nivel 2.
+            </p>
+<ul>
+<li>
+<a href="https://www.oecd.org/en/about/programmes/pisa.html" rel="noopener" target="_blank">
+                        Programa PISA — OCDE
+                    </a>
+</li>
+<li>
+<a href="https://webfs.oecd.org/pisa/PUF_SPSS_COMBINED_CMB_STU_QQQ.zip">
+                        Base internacional PISA 2015
+                    </a>
+</li>
+<li>
+<a href="https://webfs.oecd.org/pisa2018/SPSS_STU_QQQ.zip">
+                        Base internacional PISA 2018
+                    </a>
+</li>
+<li>
+<a href="https://webfs.oecd.org/pisa2022/STU_QQQ_SPSS.zip">
+                        Base internacional PISA 2022
+                    </a>
+</li>
+</ul>
+</details>
+<details>
+<summary>Hábitos lectores: 2014 y 2024</summary>
+<p>
+                Analizamos registros individuales de la Encuesta
+                de Comportamiento Lector de 2014 y de la Encuesta
+                Nacional de Participación Cultural y Comportamiento
+                Lector de 2024.
+            </p>
+<p>
+                Utilizamos factores de expansión para calcular
+                distribuciones de libros leídos por ocio durante
+                los últimos doce meses, con especial atención
+                a los jóvenes de 15 a 19 años.
+            </p>
+<ul>
+<li>
+<a href="https://plandelectura.cultura.gob.cl/wp-content/files_mf/1557520923BaseMaestraECL2014.sav">
+                        Base de datos ECL 2014
+                    </a>
+</li>
+<li>
+<a href="https://plandelectura.cultura.gob.cl/wp-content/uploads/2015/04/ManualAnalisisdeDatos.pdf" rel="noopener" target="_blank">
+                        Manual de análisis de datos ECL 2014
+                    </a>
+</li>
+<li>
+<a href="https://www.cultura.gob.cl/wp-content/uploads/2025/08/enpccl_puf.dta">
+                        Base de datos ENPCCL 2024
+                    </a>
+</li>
+</ul>
+</details>
+<details>
+<summary>Dificultades lectoras</summary>
+<p>
+                A partir de ENPCCL 2024, calculamos porcentajes
+                ponderados de dificultades declaradas de comprensión,
+                concentración, ritmo de lectura y paciencia,
+                según nivel socioeconómico.
+            </p>
+<ul>
+<li>
+<a href="https://observatorio.cultura.gob.cl/" rel="noopener" target="_blank">
+                        Observatorio Cultural
+                    </a>
+</li>
+<li>
+<a href="https://observatorio.cultura.gob.cl/wp-content/uploads/2025/10/Diccionario-de-Variables-ENPCCL-2024.pdf" rel="noopener" target="_blank">
+                        Diccionario de variables ENPCCL 2024
+                    </a>
+</li>
+<li>
+<a href="https://observatorio.cultura.gob.cl/wp-content/uploads/2025/10/Manual-de-Usuario-de-la-BBDD-ENPCCL-2024.pdf" rel="noopener" target="_blank">
+                        Manual de usuario ENPCCL 2024
+                    </a>
+</li>
+</ul>
+</details>
+<details>
+<summary>Políticas públicas</summary>
+<p>
+                Las iniciativas de fortalecimiento del aprendizaje
+                lector y de fomento de la lectura permiten contextualizar
+                los resultados de esta investigación.
+            </p>
+<p>
+                El análisis no constituye una evaluación de la
+                efectividad de estas políticas.
+            </p>
+<ul>
+<li>
+<a href="https://www.mineduc.cl/" rel="noopener" target="_blank">
+                        Ministerio de Educación
+                    </a>
+</li>
+<li>
+<a href="https://plandelectura.cultura.gob.cl/" rel="noopener" target="_blank">
+                        Plan Nacional de la Lectura, Escritura y Oralidad
+                    </a>
+</li>
+</ul>
+</details>
+<details>
+<summary>Procesamiento y limitaciones</summary>
+<p>Los análisis se realizaron mediante Python en Google Colab. Los resultados fueron exportados en CSV y utilizados para construir visualizaciones interactivas con SVG, HTML y JavaScript.</p>
+<p>
+                Las comparaciones de PISA son descriptivas.
+                No incorporan todos los componentes de incertidumbre
+                necesarios para establecer significancia estadística
+                entre ciclos, incluido el error de enlace.
+            </p>
+<p>
+                La comparación de hábitos lectores considera
+                población urbana de 15 a 64 años que declaró leer
+                libros por ocio y reportó una cantidad positiva
+                y válida. El análisis juvenil se restringe
+                a las edades de 15 a 19 años.
+            </p>
+<p>
+                Las encuestas presentan diferencias metodológicas
+                y no siguen a las mismas personas a lo largo del tiempo.
+                PISA y las encuestas culturales tampoco evalúan
+                exactamente a la misma población.
+            </p>
+<p>
+                Por lo tanto, los resultados no permiten establecer
+                relaciones causales entre los hábitos lectores,
+                el contexto socioeconómico y el rendimiento escolar.
+            </p>
+</details>
+<details>
+<summary>Datos y reproducibilidad</summary>
+<p>
+                Las bases utilizadas, los códigos de análisis
+                y la documentación del proyecto se encuentran
+                disponibles en nuestro repositorio.
+            </p>
+<a class="boton secundario" href="https://github.com/Jacintabulnes/pisa-chile-educacion" rel="noopener" target="_blank">
+                Ver repositorio en GitHub
+            </a>
+</details>
+<details class="explora"><summary>Explorar la brecha en los cinco quintiles</summary><table><thead><tr><th>Quintil</th><th>2018</th><th>2022</th></tr></thead><tbody><tr><th>Q1</th><td>16,9</td><td>9,9</td></tr><tr><th>Q2</th><td>29,8</td><td>10,9</td></tr><tr><th>Q3</th><td>22,6</td><td>−3,1</td></tr><tr><th>Q4</th><td>15,9</td><td>12,3</td></tr><tr><th>Q5</th><td>15,4</td><td>11,5</td></tr></tbody></table><p>Brecha = puntaje femenino menos masculino. Comparaciones descriptivas.</p></details></section>
+</main>
+<footer class="pie-pagina">
+<img alt="Lectura en Chile" class="logo" src="imagenes/logo.png"/>
+<h3>Lectura en Chile</h3>
+<p>Jacinta Bulnes y Sofía Martínez</p>
+<p>Narración Gráfica de No Ficción · COM-208</p>
+<p>Facultad de Comunicaciones</p>
+<p>Pontificia Universidad Católica de Chile · 2026</p>
+<a href="#inicio">Volver al inicio ↑</a>
+</footer>
+<script>document.querySelectorAll('[data-info]').forEach(el=>{const show=()=>{const hint=el.closest('figure').querySelector('.chart-hint');hint.textContent=el.dataset.info;el.closest('figure').querySelectorAll('[data-info]').forEach(n=>n.classList.toggle('selected',n===el));};['pointerenter','focus','click'].forEach(e=>el.addEventListener(e,show));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show();}});});</script><script>const tablas={"puntajes": [{"quintil_escs_chile": "Q1", "sexo": "Hombre", "2012": "377.8852071556031", "2015": "404.63071684144165", "2018": "402.2495204493772", "2022": "407.6037419527935", "Variacion 2012-2015": "26.745509685838556", "Variacion 2015-2018": "-2.381196392064453", "Variacion 2018-2022": "5.354221503416284", "Variacion 2012-2022": "29.718534797190387"}, {"quintil_escs_chile": "Q1", "sexo": "Mujer", "2012": "407.9803769126006", "2015": "420.1065525773897", "2018": "419.1205799483487", "2022": "417.4763707670944", "Variacion 2012-2015": "12.126175664789116", "Variacion 2015-2018": "-0.9859726290410435", "Variacion 2018-2022": "-1.6442091812542685", "Variacion 2012-2022": "9.495993854493804"}, {"quintil_escs_chile": "Q2", "sexo": "Hombre", "2012": "412.2701073887605", "2015": "439.9091038696593", "2018": "420.6354339796747", "2022": "427.7344681002064", "Variacion 2012-2015": "27.63899648089881", "Variacion 2015-2018": "-19.273669889984603", "Variacion 2018-2022": "7.099034120531712", "Variacion 2012-2022": "15.46436071144592"}, {"quintil_escs_chile": "Q2", "sexo": "Mujer", "2012": "434.9985032510298", "2015": "445.9540914727363", "2018": "450.42023826716496", "2022": "438.5936887185495", "Variacion 2012-2015": "10.955588221706535", "Variacion 2015-2018": "4.466146794428653", "Variacion 2018-2022": "-11.826549548615446", "Variacion 2012-2022": "3.595185467519741"}, {"quintil_escs_chile": "Q3", "sexo": "Hombre", "2012": "425.0431917300567", "2015": "455.3641398688148", "2018": "438.75926997616864", "2022": "448.83554617388944", "Variacion 2012-2015": "30.32094813875807", "Variacion 2015-2018": "-16.60486989264615", "Variacion 2018-2022": "10.076276197720802", "Variacion 2012-2022": "23.79235444383272"}, {"quintil_escs_chile": "Q3", "sexo": "Mujer", "2012": "452.0988818135249", "2015": "465.7770977020165", "2018": "461.3662568617465", "2022": "445.7019195392367", "Variacion 2012-2015": "13.678215888491593", "Variacion 2015-2018": "-4.410840840269998", "Variacion 2018-2022": "-15.664337322509766", "Variacion 2012-2022": "-6.396962274288171"}, {"quintil_escs_chile": "Q4", "sexo": "Hombre", "2012": "443.7118439588765", "2015": "460.9695997140651", "2018": "455.2002388051841", "2022": "457.5254046063754", "Variacion 2012-2015": "17.25775575518861", "Variacion 2015-2018": "-5.769360908881026", "Variacion 2018-2022": "2.3251658011913037", "Variacion 2012-2022": "13.813560647498889"}, {"quintil_escs_chile": "Q4", "sexo": "Mujer", "2012": "468.41754264452703", "2015": "482.0563267894855", "2018": "471.12230746694456", "2022": "469.8457785993329", "Variacion 2012-2015": "13.638784144958493", "Variacion 2015-2018": "-10.934019322540962", "Variacion 2018-2022": "-1.2765288676116597", "Variacion 2012-2022": "1.4282359548058707"}, {"quintil_escs_chile": "Q5", "sexo": "Hombre", "2012": "486.1074297227821", "2015": "503.2303113490885", "2018": "501.3630117869854", "2022": "489.53922500746165", "Variacion 2012-2015": "17.122881626306366", "Variacion 2015-2018": "-1.867299562103085", "Variacion 2018-2022": "-11.823786779523743", "Variacion 2012-2022": "3.431795284679538"}, {"quintil_escs_chile": "Q5", "sexo": "Mujer", "2012": "507.40835807268616", "2015": "517.4786228352068", "2018": "516.7328633937055", "2022": "501.08695224739495", "Variacion 2012-2015": "10.070264762520651", "Variacion 2015-2018": "-0.7457594415012636", "Variacion 2018-2022": "-15.645911146310596", "Variacion 2012-2022": "-6.321405825291208"}], "nivel2": [{"quintil_escs_chile": "Q1", "sexo": "Hombre", "2012": "66.65749584618491", "2015": "52.26967659292386", "2018": "52.039027172486655", "2022": "49.79676002900972", "Variacion 2012-2015": "-14.387819253261057", "Variacion 2015-2018": "-0.23064942043720293", "Variacion 2018-2022": "-2.242267143476937", "Variacion 2012-2022": "-16.860735817175197"}, {"quintil_escs_chile": "Q1", "sexo": "Mujer", "2012": "49.17582130976736", "2015": "43.560984676437", "2018": "44.88687534027808", "2022": "44.837943994548624", "Variacion 2012-2015": "-5.614836633330356", "Variacion 2015-2018": "1.3258906638410792", "Variacion 2018-2022": "-0.04893134572945712", "Variacion 2012-2022": "-4.3378773152187335"}, {"quintil_escs_chile": "Q2", "sexo": "Hombre", "2012": "46.84397521468021", "2015": "33.63367204532909", "2018": "43.47055705132254", "2022": "40.747422399639454", "Variacion 2012-2015": "-13.210303169351121", "Variacion 2015-2018": "9.836885005993445", "Variacion 2018-2022": "-2.7231346516830826", "Variacion 2012-2022": "-6.096552815040759"}, {"quintil_escs_chile": "Q2", "sexo": "Mujer", "2012": "32.362823541180845", "2015": "31.45394373902248", "2018": "29.96761316144001", "2022": "35.478690010684275", "Variacion 2012-2015": "-0.9088798021583635", "Variacion 2015-2018": "-1.4863305775824713", "Variacion 2018-2022": "5.511076849244265", "Variacion 2012-2022": "3.1158664695034304"}, {"quintil_escs_chile": "Q3", "sexo": "Hombre", "2012": "39.4558169381527", "2015": "28.090838107784727", "2018": "38.57783962524935", "2022": "33.50375146759693", "Variacion 2012-2015": "-11.364978830367974", "Variacion 2015-2018": "10.48700151746462", "Variacion 2018-2022": "-5.074088157652419", "Variacion 2012-2022": "-5.952065470555773"}, {"quintil_escs_chile": "Q3", "sexo": "Mujer", "2012": "23.65414188566096", "2015": "23.93889111789468", "2018": "24.66597915175792", "2022": "34.62753995585574", "Variacion 2012-2015": "0.2847492322337217", "Variacion 2015-2018": "0.7270880338632395", "Variacion 2018-2022": "9.961560804097818", "Variacion 2012-2022": "10.97339807019478"}, {"quintil_escs_chile": "Q4", "sexo": "Hombre", "2012": "30.63284636626414", "2015": "26.702987870341435", "2018": "30.868456882101345", "2022": "31.67620772528176", "Variacion 2012-2015": "-3.929858495922705", "Variacion 2015-2018": "4.16546901175991", "Variacion 2018-2022": "0.8077508431804148", "Variacion 2012-2022": "1.04336135901762"}, {"quintil_escs_chile": "Q4", "sexo": "Mujer", "2012": "17.74816150266438", "2015": "17.643474491069156", "2018": "22.61232348296354", "2022": "22.844755394916103", "Variacion 2012-2015": "-0.10468701159522453", "Variacion 2015-2018": "4.968848991894383", "Variacion 2018-2022": "0.2324319119525633", "Variacion 2012-2022": "5.096593892251722"}, {"quintil_escs_chile": "Q5", "sexo": "Hombre", "2012": "14.415548402949682", "2015": "13.067039582356026", "2018": "14.95643154526396", "2022": "20.281631493896118", "Variacion 2012-2015": "-1.348508820593656", "Variacion 2015-2018": "1.8893919629079345", "Variacion 2018-2022": "5.325199948632157", "Variacion 2012-2022": "5.866083090946436"}, {"quintil_escs_chile": "Q5", "sexo": "Mujer", "2012": "8.665363094457048", "2015": "8.658982450875655", "2018": "9.409395915981376", "2022": "14.196838919456969", "Variacion 2012-2015": "-0.006380643581392675", "Variacion 2015-2018": "0.750413465105721", "Variacion 2018-2022": "4.787443003475593", "Variacion 2012-2022": "5.531475824999921"}]};
+const fmt=n=>Number(n).toLocaleString('es-CL',{minimumFractionDigits:1,maximumFractionDigits:1});
+for(const tipo of ['puntajes','nivel2']){
+ const host=document.getElementById('chart-'+tipo); const nivel=tipo==='nivel2';
+ host.className='explorador';host.innerHTML=`<label>Quintil <select aria-label="Quintil">${[1,2,3,4,5].map(i=>`<option ${i===3?'selected':''}>Q${i}</option>`).join('')}</select></label><label>Período <select aria-label="Período"><option value="corto">2018–2022</option><option value="largo">2012–2022</option></select></label>${nivel?'<label>Grupo <select aria-label="Grupo"><option>Mujer</option><option>Hombre</option><option>Ambos</option></select></label>':''}<div class="graf"></div><p class="detalle" aria-live="polite"></p>`;
+ const sels=host.querySelectorAll('select'), detalle=host.querySelector('.detalle');
+ function draw(){const q=sels[0].value, years=sels[1].value==='corto'?['2018','2022']:['2012','2015','2018','2022'];const rows=tablas[tipo].filter(r=>r.quintil_escs_chile===q&&(!nivel||sels[2].value==='Ambos'||r.sexo===sels[2].value)); const lo=nivel?0:350,hi=nivel?100:550;const x=i=>90+i*440/(years.length-1), y=v=>230-(v-lo)*190/(hi-lo); const col=r=>r.sexo==='Mujer'?'#C81F32':'#702C36';let svg='<svg viewBox="0 0 620 280" role="group" aria-label="Resultados PISA interactivos">';for(let v=lo;v<=hi;v+=nivel?20:50){svg+=`<path d="M65 ${y(v)} H555" stroke="#ded4ca"/><text x="58" y="${y(v)+4}" text-anchor="end" font-size="13">${v}${nivel?'%':''}</text>`}years.forEach((a,i)=>svg+=`<text x="${x(i)}" y="260" text-anchor="middle" font-size="15">${a}</text>`);for(const r of rows){svg+=`<polyline fill="none" stroke="${col(r)}" stroke-width="3" points="${years.map((a,i)=>`${x(i)},${y(+r[a])}`).join(' ')}"/>`;years.forEach((a,i)=>{let v=+r[a], info=`${q} · ${r.sexo==='Mujer'?'Mujeres':'Hombres'} · ${a}: ${fmt(v)}${nivel?'%':' puntos'}`;svg+=`<circle tabindex="0" role="button" aria-label="${info}" data-detail="${info}" cx="${x(i)}" cy="${y(v)}" r="7" fill="${col(r)}"><title>${info}</title></circle>`})}svg+='</svg>';host.querySelector('.graf').innerHTML=svg;detalle.textContent=rows.map(r=>`${r.sexo==='Mujer'?'Mujeres':'Hombres'}: ${fmt(r[years[0]])} → ${fmt(r[years.at(-1)])}${nivel?'%':' puntos'} (${fmt(+r[years.at(-1)]- +r[years[0]])} ${nivel?'puntos porcentuales':'puntos'})`).join(' · ');host.querySelectorAll('circle').forEach(el=>{for(const e of ['pointerenter','focus','click'])el.addEventListener(e,()=>detalle.textContent=el.dataset.detail);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();detalle.textContent=el.dataset.detail}})})}
+ sels.forEach(el=>el.addEventListener('change',draw));draw();}
+</script></body>
+</html>
