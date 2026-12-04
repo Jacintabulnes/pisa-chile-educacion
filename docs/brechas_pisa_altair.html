@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    #vis.vega-embed {
+      width: 100%;
+      display: flex;
+    }
+
+    #vis.vega-embed details,
+    #vis.vega-embed details summary {
+      position: relative;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.1"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300, "stroke": null}, "axis": {"gridColor": "#E5CEB1", "labelColor": "#292522", "titleColor": "#292522"}, "background": "#FDFDF2", "font": "Arial", "legend": {"labelFontSize": 12, "titleFontSize": 12}}, "layer": [{"data": {"name": "data-a0a55d106695e8d630baff0f16eee66d"}, "mark": {"type": "rule", "color": "#6C6560", "strokeDash": [5, 5]}, "encoding": {"y": {"field": "y", "type": "quantitative"}}}, {"data": {"name": "data-8acca2d30b98c3b121cdeedda1cef98c"}, "mark": {"type": "line", "point": true, "strokeWidth": 3}, "encoding": {"color": {"field": "Quintil", "legend": {"orient": "bottom", "title": "Quintil socioecon\u00f3mico"}, "scale": {"domain": ["Q1", "Q2", "Q3", "Q4", "Q5"], "range": ["#B9A38C", "#F07872", "#C81F32", "#702C36", "#6C6560"]}, "type": "nominal"}, "opacity": {"condition": {"param": "param_b26b43349a3f81fc", "value": 1}, "value": 0.12}, "tooltip": [{"field": "anio_pisa", "title": "A\u00f1o", "type": "ordinal"}, {"field": "Quintil", "title": "Quintil", "type": "nominal"}, {"field": "Mujer", "format": ".1f", "title": "Mujeres", "type": "quantitative"}, {"field": "Hombre", "format": ".1f", "title": "Hombres", "type": "quantitative"}, {"field": "Brecha", "format": ".1f", "title": "Brecha", "type": "quantitative"}], "x": {"axis": {"labelAngle": 0}, "field": "anio_pisa", "title": "A\u00f1o de evaluaci\u00f3n", "type": "ordinal"}, "y": {"field": "Brecha", "title": "Diferencia de puntaje (mujeres \u2212 hombres)", "type": "quantitative"}}, "name": "view_171ef5df68d9134b_1"}], "height": 340, "params": [{"name": "param_b26b43349a3f81fc", "select": {"type": "point", "fields": ["Quintil"]}, "bind": "legend", "views": ["view_171ef5df68d9134b_1"]}], "title": {"text": "Una ventaja que comienza a desaparecer", "anchor": "start", "color": "#702C36", "font": "Georgia", "fontSize": 21, "subtitle": ["Evoluci\u00f3n de la brecha de g\u00e9nero en lectura", "Selecciona un quintil en la leyenda para destacarlo."], "subtitleFontSize": 12}, "width": "container", "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "datasets": {"data-a0a55d106695e8d630baff0f16eee66d": [{"y": 0}], "data-8acca2d30b98c3b121cdeedda1cef98c": [{"anio_pisa": 2012, "quintil_escs_chile": "Q1", "Hombre": 377.8852071556031, "Mujer": 407.9803769126006, "Brecha": 30.095169756997507, "Quintil": "Q1"}, {"anio_pisa": 2012, "quintil_escs_chile": "Q2", "Hombre": 412.2701073887605, "Mujer": 434.9985032510298, "Brecha": 22.72839586226928, "Quintil": "Q2"}, {"anio_pisa": 2012, "quintil_escs_chile": "Q3", "Hombre": 425.0431917300567, "Mujer": 452.0988818135249, "Brecha": 27.055690083468164, "Quintil": "Q3"}, {"anio_pisa": 2012, "quintil_escs_chile": "Q4", "Hombre": 443.7118439588765, "Mujer": 468.41754264452703, "Brecha": 24.705698685650532, "Quintil": "Q4"}, {"anio_pisa": 2012, "quintil_escs_chile": "Q5", "Hombre": 486.1074297227821, "Mujer": 507.40835807268616, "Brecha": 21.30092834990404, "Quintil": "Q5"}, {"anio_pisa": 2015, "quintil_escs_chile": "Q1", "Hombre": 404.63071684144165, "Mujer": 420.1065525773897, "Brecha": 15.475835735948067, "Quintil": "Q1"}, {"anio_pisa": 2015, "quintil_escs_chile": "Q2", "Hombre": 439.9091038696593, "Mujer": 445.9540914727363, "Brecha": 6.044987603077004, "Quintil": "Q2"}, {"anio_pisa": 2015, "quintil_escs_chile": "Q3", "Hombre": 455.3641398688148, "Mujer": 465.7770977020165, "Brecha": 10.412957833201688, "Quintil": "Q3"}, {"anio_pisa": 2015, "quintil_escs_chile": "Q4", "Hombre": 460.9695997140651, "Mujer": 482.0563267894855, "Brecha": 21.086727075420413, "Quintil": "Q4"}, {"anio_pisa": 2015, "quintil_escs_chile": "Q5", "Hombre": 503.2303113490885, "Mujer": 517.4786228352068, "Brecha": 14.248311486118325, "Quintil": "Q5"}, {"anio_pisa": 2018, "quintil_escs_chile": "Q1", "Hombre": 402.2495204493772, "Mujer": 419.1205799483487, "Brecha": 16.871059498971476, "Quintil": "Q1"}, {"anio_pisa": 2018, "quintil_escs_chile": "Q2", "Hombre": 420.6354339796747, "Mujer": 450.42023826716496, "Brecha": 29.78480428749026, "Quintil": "Q2"}, {"anio_pisa": 2018, "quintil_escs_chile": "Q3", "Hombre": 438.75926997616864, "Mujer": 461.3662568617465, "Brecha": 22.60698688557784, "Quintil": "Q3"}, {"anio_pisa": 2018, "quintil_escs_chile": "Q4", "Hombre": 455.2002388051841, "Mujer": 471.12230746694456, "Brecha": 15.922068661760477, "Quintil": "Q4"}, {"anio_pisa": 2018, "quintil_escs_chile": "Q5", "Hombre": 501.3630117869854, "Mujer": 516.7328633937055, "Brecha": 15.369851606720147, "Quintil": "Q5"}, {"anio_pisa": 2022, "quintil_escs_chile": "Q1", "Hombre": 407.6037419527935, "Mujer": 417.4763707670944, "Brecha": 9.872628814300924, "Quintil": "Q1"}, {"anio_pisa": 2022, "quintil_escs_chile": "Q2", "Hombre": 427.7344681002064, "Mujer": 438.5936887185495, "Brecha": 10.859220618343102, "Quintil": "Q2"}, {"anio_pisa": 2022, "quintil_escs_chile": "Q3", "Hombre": 448.83554617388944, "Mujer": 445.7019195392367, "Brecha": -3.133626634652728, "Quintil": "Q3"}, {"anio_pisa": 2022, "quintil_escs_chile": "Q4", "Hombre": 457.5254046063754, "Mujer": 469.8457785993329, "Brecha": 12.320373992957514, "Quintil": "Q4"}, {"anio_pisa": 2022, "quintil_escs_chile": "Q5", "Hombre": 489.53922500746165, "Mujer": 501.08695224739495, "Brecha": 11.547727239933295, "Quintil": "Q5"}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis');
+      vegaEmbed("#vis", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+</body>
+</html>
