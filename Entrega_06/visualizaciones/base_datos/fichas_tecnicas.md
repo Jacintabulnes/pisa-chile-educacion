@@ -1,216 +1,184 @@
+
 # Fichas técnicas de las bases de datos
+
+## Lectura en Chile: La paradoja de la lectura femenina
+
+**Integrantes:** Jacinta Bulnes y Sofía Martínez.
 
 ## 1. Presentación
 
-Para el desarrollo de nuestra webstory, *Lectura en Chile: cuando cerrar las brechas no significa avanzar*, trabajamos con datos de PISA y encuestas nacionales sobre comportamiento lector.
+Para el desarrollo de nuestra webstory trabajamos con tres bases de entrada, construidas a partir de los resultados de PISA y las encuestas nacionales de comportamiento lector de 2014 y 2024.
 
-El objetivo fue analizar la evolución de la comprensión lectora en Chile, considerando las diferencias de género y nivel socioeconómico, además de explorar los cambios en los hábitos lectores de los jóvenes.
+Nuestra investigación comenzó con el análisis de las brechas de género en comprensión lectora y posteriormente se orientó hacia la exploración de los hábitos lectores de las jóvenes chilenas.
 
-A partir de las bases disponibles, realizamos un proceso de selección, limpieza, reorganización, comparación y análisis de datos mediante Python y Google Colab. Posteriormente, seleccionamos los resultados que mejor contribuían a responder nuestra pregunta de investigación.
+Mediante Python y Google Colab realizamos procedimientos de selección, reorganización, filtrado, ponderación, comparación y análisis de datos.
 
-## 2. Base de evolución histórica de PISA
+Es importante distinguir entre las estimaciones previamente procesadas de PISA y los registros individuales de las encuestas de comportamiento lector. En estas últimas pudimos desarrollar nuestros propios indicadores a partir de las respuestas de los encuestados.
 
-**Nombre del archivo:** `pisa_chile_evolucion_2000_2025_limpia.csv`
+## 2. Inventario de las bases de entrada
 
-- Fuente: Programa para la Evaluación Internacional de los Estudiantes (PISA), OCDE.
+| Archivo | Observaciones | Variables |
+|---|---:|---:|
+| pisa_chile_lectura_2012_2022.csv | 48 | 13 |
+| lectura_ocio_2014_2024.csv | 7.787 | 11 |
+| enpccl_2024_lectura.csv | 12.263 | 34 |
+
+Cada base cuenta con un diccionario de variables que permite consultar el significado de sus campos y los criterios utilizados en su preparación.
+
+## 3. Base de resultados PISA
+
+**Archivo:** `pisa_chile_lectura_2012_2022.csv`.
+
+- Fuente: Programa para la Evaluación Internacional de Estudiantes (PISA), OCDE.
 - Cobertura geográfica: Chile.
 - Población: estudiantes de 15 años evaluados por PISA.
+- Ciclos disponibles: 2012, 2015, 2018 y 2022.
 - Formato: CSV.
-- Número de observaciones: 8.
-- Número de variables: 6.
-- Unidad de observación: ciclo de evaluación PISA.
-- Período utilizado en la webstory: 2015-2022.
+- Observaciones: 48.
+- Variables: 13.
+- Unidad de observación: estimación agrupada por año, sexo y categoría socioeconómica.
 
-### Variables
+### 3.1. Variables
 
 | Variable | Descripción |
 |---|---|
-| anio | Año de aplicación de PISA. |
-| puntaje_lectura | Puntaje promedio nacional en Lectura. |
-| bajo_nivel_2_pct | Porcentaje de estudiantes bajo el nivel 2. |
-| nivel_5_o_superior_pct | Porcentaje de estudiantes en el nivel 5 o superior. |
-| desviacion_estandar | Medida de dispersión de los puntajes. |
-| rango_interdecil | Diferencia entre los percentiles 90 y 10. |
+| anio_pisa | Año de evaluación. |
+| sexo | Sexo registrado en la base. |
+| quintil_escs_chile | Quintil socioeconómico según el índice ESCS. |
+| n_estudiantes | Cantidad de estudiantes considerados en la estimación. |
+| estudiantes_representados | Población estudiantil representada. |
+| puntaje_lectura_promedio | Puntaje promedio en comprensión lectora. |
+| error_estandar_puntaje | Error estándar del puntaje promedio. |
+| ic95_puntaje_inferior | Límite inferior del intervalo de confianza del puntaje. |
+| ic95_puntaje_superior | Límite superior del intervalo de confianza del puntaje. |
+| porcentaje_bajo_nivel_2 | Porcentaje de estudiantes bajo el nivel 2. |
+| error_estandar_porcentaje | Error estándar del porcentaje estimado. |
+| ic95_porcentaje_inferior | Límite inferior del intervalo de confianza del porcentaje. |
+| ic95_porcentaje_superior | Límite superior del intervalo de confianza del porcentaje. |
 
-### Procesamiento
+### 3.2. Procesamiento
 
-La construcción de esta base comenzó con la revisión de distintas tablas estadísticas de PISA. Se seleccionaron los indicadores correspondientes a Chile y se reorganizaron en una única estructura, utilizando el año como identificador de cada observación.
+Seleccionamos los cinco quintiles socioeconómicos y reorganizamos las estimaciones según año y sexo.
 
-Se estandarizaron los nombres de las variables y se eliminaron encabezados y elementos innecesarios. No se imputaron datos para los años sin información disponible.
+Calculamos las brechas de género restando el puntaje masculino al femenino.
 
-### Uso en la webstory
+Un resultado positivo indica una ventaja femenina estimada, mientras que un resultado negativo indica una ventaja masculina estimada.
 
-Esta base se utilizó para construir la primera visualización, que presenta la evolución del rendimiento lector de Chile.
+También calculamos las variaciones de puntaje y los cambios en el porcentaje de estudiantes bajo el nivel 2 entre distintos ciclos.
 
-Los puntajes seleccionados fueron:
+### 3.3. Tablas de resultados
 
-| Año | Puntaje original | Puntaje presentado |
+| Archivo | Filas | Columnas | Contenido |
+|---|---:|---:|---|
+| tabla_puntajes.csv | 10 | 10 | Puntajes promedio y variaciones entre ciclos. |
+| analisis_cambios.csv | 10 | 6 | Cambios de puntaje entre 2018 y 2022. |
+| tabla_nivel2.csv | 10 | 10 | Porcentajes bajo el nivel 2 y variaciones. |
+| analisis_nivel2.csv | 10 | 6 | Cambios en los porcentajes bajo el nivel 2. |
+| tabla_errores.csv | 10 | 6 | Errores estándar de los puntajes. |
+| errores_nivel2.csv | 10 | 6 | Errores estándar de los porcentajes. |
+
+### 3.4. Principales resultados
+
+Entre 2012 y 2022, la brecha de género se redujo en los cinco quintiles socioeconómicos.
+
+El tercer quintil presentó un comportamiento especialmente llamativo entre 2018 y 2022:
+
+| Indicador | 2018 | 2022 |
 |---|---:|---:|
-| 2015 | 458,57 | 459 |
-| 2018 | 452,27 | 452 |
-| 2022 | 447,98 | 448 |
+| Puntaje femenino | 461,4 | 445,7 |
+| Puntaje masculino | 438,8 | 448,8 |
+| Brecha de género | 22,6 | -3,1 |
+| Mujeres bajo el nivel 2 | 24,7% | 34,6% |
+| Hombres bajo el nivel 2 | 38,6% | 33,5% |
 
-Estos resultados permiten contextualizar la investigación y mostrar que la disminución del rendimiento lector nacional comenzó antes de la pandemia.
+Los cambios observados nos permitieron cuestionar si la disminución de una brecha necesariamente representa una mejora en los aprendizajes.
 
-### Limitaciones
+### 3.5. Incertidumbre estadística
 
-La base permite identificar tendencias históricas, pero no establecer las causas de los cambios observados.
+Revisamos los errores estándar y los intervalos de confianza disponibles para las estimaciones del tercer quintil.
 
-Aunque el archivo contiene una observación identificada como 2025, esta no fue incorporada a la webstory, debido a que su procedencia y publicación oficial no fueron verificadas.
+| Año | Sexo | Puntaje | Error estándar |
+|---|---|---:|---:|
+| 2018 | Hombre | 438,76 | 4,99 |
+| 2018 | Mujer | 461,37 | 4,97 |
+| 2022 | Hombre | 448,84 | 4,92 |
+| 2022 | Mujer | 445,70 | 5,98 |
 
-## 3. Bases de PISA por género y nivel socioeconómico
+Los intervalos de confianza individuales de los puntajes masculinos y femeninos se superponen en 2022.
 
-**Fuente:** PISA, OCDE.
+Esta revisión no constituye una prueba formal de significancia de la brecha ni de su variación entre ciclos.
 
-**Base de entrada:** `pisa_chile_lectura_2012_2022.csv`.
+No reconstruimos las estimaciones originales mediante los microdatos de PISA ni incorporamos todos los componentes de incertidumbre necesarios para realizar comparaciones inferenciales, incluido el error de enlace.
 
-- Cobertura geográfica: Chile.
-- Población: estudiantes de 15 años evaluados por PISA.
-- Años disponibles: 2012, 2015, 2018 y 2022.
-- Período principal de comparación: 2018-2022.
-- Variables de segmentación: sexo y quintil socioeconómico.
-- Formato de exportación: CSV.
+Por lo tanto, presentamos los resultados como diferencias descriptivas y no afirmamos que la inversión de la brecha sea estadísticamente significativa.
 
-Los quintiles socioeconómicos permiten dividir a los estudiantes en cinco grupos ordenados según su posición en el índice económico, social y cultural de PISA (ESCS). El primer quintil corresponde al grupo de menor nivel socioeconómico y el quinto al de mayor nivel socioeconómico.
+## 4. Base de evolución de los hábitos lectores
 
-Trabajamos con estimaciones previamente agrupadas. Nuestro procesamiento consistió en reorganizar estas estimaciones, calcular variaciones entre ciclos y comparar los resultados de los distintos grupos.
-
-### 3.1. tabla_puntajes.csv
-
-- Número de observaciones: 10.
-- Número de columnas: 10.
-- Indicador principal: puntaje promedio en Lectura.
-- Unidad de medida: puntos PISA.
-
-Contiene los puntajes promedio de hombres y mujeres de cada quintil para los cuatro ciclos analizados, junto con las variaciones entre distintos períodos.
-
-La utilizamos para construir la visualización sobre las brechas de género según nivel socioeconómico.
-
-El principal hallazgo fue que, entre 2018 y 2022, las mujeres del tercer quintil disminuyeron su puntaje de 461,4 a 445,7 puntos, mientras que los hombres aumentaron de 438,8 a 448,8 puntos.
-
-### 3.2. analisis_cambios.csv
-
-- Número de observaciones: 10.
-- Número de columnas: 6.
-- Período: 2018-2022.
-- Unidad de medida: puntos PISA.
-
-Esta tabla fue elaborada a partir de `tabla_puntajes.csv`.
-
-Calculamos la diferencia entre el puntaje de 2022 y el de 2018 para cada combinación de sexo y quintil socioeconómico. Posteriormente, clasificamos los resultados según la dirección del cambio observado.
-
-Este procedimiento permitió identificar que la disminución de la brecha de género en el tercer quintil no se produjo únicamente por una mejora de los hombres, sino también por una caída del rendimiento femenino.
-
-### 3.3. tabla_nivel2.csv
-
-- Número de observaciones: 10.
-- Número de columnas: 10.
-- Indicador principal: porcentaje de estudiantes bajo el nivel 2 de Lectura.
-- Unidad de medida: porcentaje.
-
-Esta tabla permite complementar el análisis de los puntajes promedio con información sobre los estudiantes que no alcanzan el nivel básico de desempeño definido por PISA.
-
-Fue utilizada para construir la visualización sobre estudiantes bajo el nivel 2 y para respaldar la cifra destacada correspondiente a los hombres del primer quintil.
-
-En 2022, el 49,8% de los hombres de ese quintil se encontraba bajo el nivel 2.
-
-### 3.4. analisis_nivel2.csv
-
-- Número de observaciones: 10.
-- Número de columnas: 6.
-- Período: 2018-2022.
-- Unidad de variación: puntos porcentuales.
-
-Esta tabla fue elaborada a partir de `tabla_nivel2.csv`.
-
-Calculamos la diferencia entre los porcentajes de estudiantes bajo el nivel 2 de ambos años y clasificamos los resultados según su aumento o disminución.
-
-En el tercer quintil, el porcentaje de mujeres bajo el nivel básico aumentó de 24,7% a 34,6%. La variación calculada con los valores originales, antes de redondearlos, fue de aproximadamente 10 puntos porcentuales.
-
-Este resultado permitió profundizar el hallazgo central de nuestra investigación.
-
-### 3.5. tabla_errores.csv
-
-- Número de observaciones: 10.
-- Número de columnas: 6.
-- Indicador: error estándar de los puntajes promedio.
-- Años: 2012, 2015, 2018 y 2022.
-
-Esta tabla reorganiza los errores estándar disponibles en la base de entrada según año, sexo y quintil socioeconómico.
-
-Su función es conservar información sobre la incertidumbre de las estimaciones de los puntajes.
-
-### 3.6. errores_nivel2.csv
-
-- Número de observaciones: 10.
-- Número de columnas: 6.
-- Indicador: error estándar de los porcentajes bajo el nivel 2.
-- Años: 2012, 2015, 2018 y 2022.
-
-Esta tabla reorganiza los errores estándar correspondientes a las estimaciones de estudiantes bajo el nivel básico de Lectura.
-
-Al igual que el archivo anterior, se conserva como respaldo metodológico de la investigación.
-
-### Limitaciones del análisis de PISA
-
-Las comparaciones realizadas son descriptivas. No reconstruimos las estimaciones originales a partir de los microdatos individuales de PISA ni incorporamos el error de enlace entre ciclos.
-
-Por esta razón, no afirmamos que las variaciones observadas sean estadísticamente significativas.
-
-La comparación entre 2018 y 2022 permite observar cambios entre un período anterior y uno posterior al inicio de la pandemia, pero no demuestra que esta haya sido la causa de dichos cambios.
-
-## 4. Bases sobre evolución de los hábitos lectores
+**Archivo:** `lectura_ocio_2014_2024.csv`.
 
 **Fuentes:**
 
 - Encuesta de Comportamiento Lector 2014 (ECL).
 - Encuesta Nacional de Participación Cultural y Comportamiento Lector 2024 (ENPCCL).
 
-**Base de entrada:** `lectura_ocio_2014_2024.csv`.
+- Cobertura geográfica: población urbana de Chile.
+- Años: 2014 y 2024.
+- Formato: CSV.
+- Observaciones: 7.787.
+- Variables: 11.
+- Unidad de observación: persona encuestada.
 
-- Cobertura geográfica: Chile.
-- Período: 2014-2024.
-- Población seleccionada: jóvenes de 15 a 19 años que declararon haber leído una cantidad positiva de libros por ocio durante los últimos 12 meses.
+### 4.1. Variables
 
-### Procesamiento
+| Variable | Descripción |
+|---|---|
+| anio_encuesta | Año de la encuesta. |
+| id_persona | Identificador de la persona encuestada. |
+| sexo | Sexo registrado. |
+| tramo_edad | Tramo etario. |
+| nivel_educacional_agrupado | Categoría de nivel educacional. |
+| nivel_socioeconomico | Clasificación socioeconómica disponible. |
+| libros_ocio_12_meses | Cantidad declarada de libros leídos por ocio durante los últimos doce meses. |
+| tramo_libros_ocio | Categoría según cantidad de libros leídos. |
+| factor_expansion_persona | Ponderador de la persona encuestada. |
+| estrato | Estrato del diseño muestral. |
+| conglomerado | Identificador del conglomerado muestral. |
 
-En Google Colab seleccionamos el tramo etario de interés y trabajamos con las respuestas válidas sobre cantidad de libros leídos por ocio.
+### 4.2. Selección de la población analizada
 
-Utilizamos los factores de expansión disponibles en las encuestas para calcular promedios, medianas y distribuciones ponderadas.
+Para la comparación presentada en la webstory seleccionamos:
 
-También realizamos una revisión de los valores extremos para observar cuánto influían las cantidades particularmente altas de libros en los promedios obtenidos.
+- Jóvenes de 15 a 19 años.
+- Residentes en zonas urbanas.
+- Personas que declararon una cantidad positiva y válida de libros leídos por ocio durante los últimos doce meses.
+- Registros con factores de expansión positivos.
 
-### 4.1. tabla_distribucion_ocio_jovenes.csv
+La muestra seleccionada quedó compuesta por:
 
-- Número de observaciones: 5.
-- Número de columnas: 5.
-- Unidad de medida: porcentaje ponderado.
+| Año | Hombres | Mujeres | Total |
+|---|---:|---:|---:|
+| 2014 | 65 | 79 | 144 |
+| 2024 | 223 | 259 | 482 |
 
-Agrupa la cantidad de libros leídos por ocio en cinco categorías:
+Estas cantidades corresponden a personas efectivamente encuestadas y no a estimaciones de población.
 
-- 1 a 2 libros.
-- 3 a 5 libros.
-- 6 a 10 libros.
-- 11 a 20 libros.
-- 21 libros o más.
+### 4.3. Ponderación de los datos
 
-Los porcentajes fueron calculados por sexo y año, utilizando los factores de expansión correspondientes.
+Utilizamos los factores de expansión de cada encuesta para calcular los indicadores.
 
-Esta base se utilizó para construir las cifras destacadas sobre hábitos lectores al final de la webstory.
+El promedio ponderado se obtuvo multiplicando la cantidad de libros declarada por cada persona por su factor de expansión, sumando estos productos y dividiendo el resultado por la suma de los factores de expansión.
 
-Entre las jóvenes lectoras, la proporción que declaró leer entre uno y dos libros aumentó de 27,6% en 2014 a 35,7% en 2024.
+Para calcular la mediana ponderada, ordenamos las cantidades de libros y acumulamos sus ponderadores hasta alcanzar el 50% del peso total.
 
-Por otro lado, al sumar las categorías de 11 a 20 libros y 21 libros o más, observamos que la proporción que declaró leer once o más libros aumentó de 6,0% a 16,9%.
+Los porcentajes ponderados se calcularon dividiendo la suma de los factores de expansión del grupo de interés por la suma de los factores de expansión de la población seleccionada.
 
-Estos resultados muestran cambios en ambos extremos de la distribución, lo que permite observar una transformación más compleja de los hábitos lectores.
+### 4.4. Promedio y mediana
 
-### 4.2. tabla_ocio_jovenes.csv
+**Archivo:** `tabla_ocio_jovenes.csv`.
 
-- Número de observaciones: 4.
-- Número de columnas: 5.
+- Observaciones: 4.
+- Columnas: 5.
 - Indicadores: promedio ponderado, mediana ponderada y cantidad de encuestados.
-
-Esta tabla complementa el análisis de la distribución de libros leídos.
 
 | Año | Sexo | Promedio ponderado | Mediana ponderada | Encuestados |
 |---|---|---:|---:|---:|
@@ -219,113 +187,318 @@ Esta tabla complementa el análisis de la distribución de libros leídos.
 | 2024 | Hombre | 3,96 | 2 | 223 |
 | 2024 | Mujer | 9,66 | 3 | 259 |
 
-Observamos que, entre las mujeres, el promedio aumentó mientras que la mediana disminuyó.
+El promedio femenino aumentó un 78,4%, mientras que la mediana disminuyó de cuatro a tres libros.
 
-Decidimos priorizar la distribución por cantidad de libros en lugar del promedio, ya que permite representar mejor las diferencias dentro de este grupo y reduce la influencia visual de los valores extremos.
+Este resultado constituye uno de los principales hallazgos de nuestra investigación.
 
-Esta tabla se conserva como respaldo del análisis complementario.
+### 4.5. Distribución de los libros leídos
 
-### Limitaciones
+**Archivo:** `tabla_distribucion_ocio_jovenes.csv`.
 
-Las encuestas de 2014 y 2024 corresponden a muestras distintas. Además, los porcentajes presentados consideran a jóvenes que declararon haber leído libros por ocio y no al conjunto de la población juvenil.
+- Observaciones: 5.
+- Columnas: 5.
+- Unidad de medida: porcentaje ponderado.
 
-Estas encuestas no siguen a los mismos estudiantes evaluados por PISA y tampoco corresponden exactamente al mismo rango etario.
+La tabla original agrupa a los lectores en cinco categorías:
 
-Por lo tanto, sus resultados se utilizan como contexto y no como una explicación directa de las variaciones en comprensión lectora.
+- 1 a 2 libros.
+- 3 a 5 libros.
+- 6 a 10 libros.
+- 11 a 20 libros.
+- 21 libros o más.
 
-## 5. Base sobre dificultades lectoras y nivel socioeconómico
+Para facilitar la interpretación en la webstory, reunimos estas categorías en tres grupos.
 
-**Nombre del archivo:** `tabla_percepcion_nse.csv`.
+| Cantidad de libros | Mujeres 2014 | Mujeres 2024 |
+|---|---:|---:|
+| 1 a 2 libros | 27,6% | 35,7% |
+| 3 a 10 libros | 66,4% | 47,4% |
+| 11 libros o más | 6,0% | 16,9% |
+
+Esta comparación permitió identificar cambios en ambos extremos de la distribución.
+
+### 4.6. Concentración del volumen de lectura
+
+**Archivo:** `tabla_concentracion_lectora.csv`.
+
+Para profundizar en el comportamiento del promedio, calculamos qué proporción de lectores declaró haber leído más de 24 libros durante el último año.
+
+Posteriormente, calculamos qué porcentaje del volumen total estimado de libros correspondía a este grupo.
+
+La proporción de lectores intensivos se obtuvo dividiendo la suma de sus factores de expansión por la suma de los factores de expansión de todos los lectores seleccionados.
+
+La concentración del volumen de lectura se obtuvo dividiendo la suma ponderada de libros del grupo intensivo por la suma ponderada de libros de todos los lectores seleccionados.
+
+| Sexo | Lectores sobre 24 libros | Proporción ponderada de lectores | Proporción del volumen de libros |
+|---|---:|---:|---:|
+| Mujer | 12 | 5,92% | 49,92% |
+| Hombre | 5 | 1,12% | 10,24% |
+
+Resultados correspondientes a 2024.
+
+También exploramos el umbral de más de 50 libros anuales.
+
+Entre las mujeres, seis encuestadas superaron ese umbral. Representan aproximadamente el 2,71% de las lectoras seleccionadas y concentran el 39,11% del volumen estimado de libros.
+
+Los resultados de concentración se refieren exclusivamente a la población seleccionada de lectores por ocio, no al conjunto de jóvenes de Chile.
+
+### 4.7. Análisis de sensibilidad
+
+**Archivo:** `tabla_sensibilidad.csv`.
+
+- Observaciones: 4.
+- Columnas: 10.
+
+Para observar cuánto influyen las cantidades más elevadas en el promedio, construimos dos escenarios hipotéticos:
+
+- Contabilizar un máximo de 50 libros por persona.
+- Contabilizar un máximo de 24 libros por persona.
+
+Aplicamos los mismos límites a ambas encuestas.
+
+El procedimiento consiste en reemplazar, únicamente para el ejercicio, cada cantidad que supera el límite por el valor máximo correspondiente.
+
+No eliminamos personas ni modificamos sus factores de expansión.
+
+| Escenario | Promedio femenino 2014 | Promedio femenino 2024 | Crecimiento |
+|---|---:|---:|---:|
+| Sin límite | 5,41 | 9,66 | 78,4% |
+| Máximo de 50 libros | 5,41 | 7,24 | 33,7% |
+| Máximo de 24 libros | 5,39 | 6,26 | 16,1% |
+
+El crecimiento porcentual se calculó utilizando los valores originales de los promedios, antes de redondearlos.
+
+Este procedimiento permitió observar que el aumento del promedio persiste, aunque su magnitud disminuye considerablemente cuando se reduce la influencia de las cantidades más elevadas.
+
+### 4.8. Comprobaciones adicionales
+
+Como parte de la revisión de los resultados, exploramos la influencia de la observación con mayor aporte ponderado al volumen de libros de las lectoras jóvenes de 2024.
+
+Al excluirla únicamente como ejercicio de comprobación, el promedio femenino disminuyó de 9,66 a aproximadamente 8,35 libros.
+
+También revisamos la disponibilidad de los factores de expansión, estratos y conglomerados en las muestras seleccionadas.
+
+Calculamos el tamaño efectivo de muestra según la aproximación de Kish, considerando la desigualdad de los ponderadores.
+
+Estos procedimientos se utilizaron como comprobaciones complementarias y no reemplazan una estimación de varianza que incorpore completamente el diseño muestral de las encuestas.
+
+### 4.9. Limitaciones
+
+Las encuestas de 2014 y 2024 presentan diferencias metodológicas y corresponden a muestras independientes.
+
+Los indicadores analizados se restringen a lectores por ocio con cantidades positivas y válidas.
+
+Por lo tanto, el aumento del promedio no debe interpretarse como un aumento equivalente de la lectura entre todos los jóvenes del país.
+
+Las cantidades de libros son declaradas por los propios encuestados y pueden estar sujetas a errores de recuerdo o estimación.
+
+Los resultados de concentración dependen de un número reducido de observaciones, por lo que deben interpretarse con cautela.
+
+No realizamos pruebas inferenciales completas para determinar la significancia estadística de los cambios entre ambas encuestas.
+
+## 5. Base de comportamiento lector 2024
+
+**Archivo:** `enpccl_2024_lectura.csv`.
 
 - Fuente: Encuesta Nacional de Participación Cultural y Comportamiento Lector 2024.
-- Base de entrada: `enpccl_2024_lectura.csv`.
-- Número de observaciones: 3.
-- Número de columnas: 6.
-- Unidad de medida: porcentaje ponderado.
-- Grupos: nivel socioeconómico alto, medio y bajo.
+- Cobertura: población urbana de Chile.
+- Población de la base: personas de 15 años o más.
+- Observaciones: 12.263.
+- Variables: 34.
+- Formato: CSV.
+- Unidad de observación: persona encuestada.
 
-### Variables
+Para las visualizaciones de la webstory seleccionamos el grupo de 15 a 29 años.
 
-- Dificultad de ritmo.
-- Dificultad de comprensión.
-- Dificultad de concentración.
-- Falta de paciencia.
-- Dificultad de visión.
+### 5.1. Principales variables utilizadas
 
-### Procesamiento
-
-Se seleccionaron cinco dimensiones relacionadas con la autopercepción lectora y se recodificaron las respuestas de acuerdo y desacuerdo.
-
-Posteriormente, se calcularon porcentajes ponderados por nivel socioeconómico, considerando las respuestas válidas y los factores de expansión positivos.
-
-En las cinco dimensiones, los valores obtenidos fueron mayores en el nivel socioeconómico bajo que en los niveles medio y alto.
-
-### Decisión editorial
-
-Esta base fue explorada durante la investigación, pero no se incorporó como una visualización en la versión definitiva de la webstory.
-
-Decidimos conservarla como respaldo del proceso de análisis, priorizando una narrativa centrada en los resultados de PISA y en los cambios observados en el tercer quintil.
-
-### Limitaciones
-
-Los indicadores corresponden a respuestas declaradas por los encuestados y no a pruebas objetivas de comprensión lectora.
-
-La interpretación de las categorías recodificadas debe considerar la formulación original de las preguntas de la encuesta.
-
-## 6. Código y reproducibilidad
-
-El código utilizado para procesar las bases de PISA por género y nivel socioeconómico, así como las encuestas de hábitos lectores, se encuentra en el siguiente archivo:
-
-[Notebook de procesamiento de datos](../codigo/procesamiento_datos.ipynb)
-
-En este notebook se documentan los procedimientos de carga de archivos, selección de variables, filtros, cruces, ponderaciones, cálculos de variaciones y exportación de resultados.
-
-Para ejecutar nuevamente el notebook es necesario disponer de las bases de entrada y sus respectivos diccionarios de variables.
-
-## 7. Relación entre las bases y los recursos de la webstory
-
-| Recurso | Base de respaldo |
+| Variable | Descripción |
 |---|---|
-| Evolución nacional del rendimiento lector | pisa_chile_evolucion_2000_2025_limpia.csv |
-| Brechas de género según quintil | tabla_puntajes.csv y analisis_cambios.csv |
-| Estudiantes bajo el nivel 2 | tabla_nivel2.csv y analisis_nivel2.csv |
-| Esquema explicativo de los quintiles | Clasificación socioeconómica utilizada en la base PISA |
-| Cifras sobre hábitos lectores | tabla_distribucion_ocio_jovenes.csv |
-| Cifra destacada del primer quintil | tabla_nivel2.csv |
+| sexo | Sexo registrado. |
+| grupo_edad | Grupo etario. |
+| nivel_socioeconomico | Clasificación socioeconómica del hogar. |
+| frecuencia_libros | Frecuencia declarada de lectura de libros. |
+| motivo_principal_lectura | Principal motivación declarada para leer. |
+| acuerdo_ritmo_lectora | Respuesta relacionada con el ritmo de lectura. |
+| acuerdo_comprension_lectora | Respuesta relacionada con la comprensión lectora. |
+| acuerdo_concentracion_lectora | Respuesta relacionada con la concentración. |
+| acuerdo_paciencia_lectora | Respuesta relacionada con la paciencia al leer. |
+| acuerdo_vision_lectora | Respuesta relacionada con la visión durante la lectura. |
+| factor_expansion_persona | Ponderador individual. |
+| estrato | Estrato del diseño muestral. |
+| conglomerado | Identificador del conglomerado muestral. |
 
-## 8. Fuentes de información
+Las restantes variables y sus categorías se encuentran descritas en el diccionario de la base.
 
-- [Programa para la Evaluación Internacional de los Estudiantes — PISA, OCDE](https://www.oecd.org/pisa/)
-- [Ministerio de las Culturas, las Artes y el Patrimonio](https://www.cultura.gob.cl/)
-- Encuesta de Comportamiento Lector 2014.
-- Encuesta Nacional de Participación Cultural y Comportamiento Lector 2024.
-- [Repositorio del proyecto](https://github.com/Jacintabulnes/pisa-chile-educacion)
+### 5.2. Frecuencia lectora
 
-## 9. Consideraciones finales
+**Archivo:** `tabla_jovenes.csv`.
 
-El análisis de las bases nos permitió identificar que una disminución de las brechas educativas no necesariamente representa una mejora general de los aprendizajes.
+- Observaciones: 6.
+- Columnas: 5.
+- Unidad de medida: porcentaje ponderado.
 
-En particular, los resultados del tercer quintil muestran que el acercamiento entre los puntajes de hombres y mujeres coincide con un retroceso del rendimiento femenino.
+Agrupamos las respuestas válidas sobre frecuencia de lectura de libros en tres categorías:
 
-La selección de los indicadores, la comparación de los resultados y su interpretación periodística constituyen el eje central de nuestro trabajo.
+- Lectores frecuentes: leen al menos una vez a la semana.
+- Lectores ocasionales: leen con una frecuencia inferior a una vez por semana.
+- Personas que declaran no leer libros.
 
-La inteligencia artificial fue utilizada como herramienta de apoyo técnico y de documentación. 
-La investigación, las decisiones editoriales y la interpretación periodística de los resultados fueron desarrolladas por las integrantes del grupo.
-## Resultados de las pruebas finales
+Excluimos las respuestas no válidas y utilizamos los factores de expansión correspondientes.
 
-El 2 de diciembre de 2026 realizamos una revisión final de la webstory publicada en GitHub Pages.
+| Nivel socioeconómico | Mujeres lectoras frecuentes | Hombres lectores frecuentes |
+|---|---:|---:|
+| Alto | 55,2% | 53,2% |
+| Medio | 52,4% | 39,9% |
+| Bajo | 44,8% | 38,5% |
 
-- Comprobamos el funcionamiento de los gráficos interactivos y sus selectores.
-- Revisamos la navegación, los enlaces y la carga de imágenes.
-- Verificamos la visualización en computador y celular.
-- Contrastamos las principales cifras de la webstory con las bases de datos procesadas.
-- Revisamos la organización de los archivos y la documentación del proyecto.
+Los resultados muestran que las mujeres presentan una mayor frecuencia lectora declarada en los tres niveles socioeconómicos.
 
-Durante las pruebas detectamos que uno de los gráficos no cargaba al abrir directamente el archivo HTML desde el computador. Sin embargo, comprobamos que funcionaba correctamente en la versión publicada en GitHub Pages.
+### 5.3. Motivaciones lectoras
 
-Queda pendiente verificar nuevamente la publicación después de subir los cambios definitivos.
-## 10. Respaldo de las bases de entrada
+**Archivo:** `tabla_motivos_jovenes.csv`.
 
-Las bases utilizadas para el procesamiento en Google Colab y sus respectivos diccionarios se encuentran disponibles en la carpeta [bases_entrada de la Entrega 05](../../../Entrega_05/visualizaciones/base_datos/bases_entrada/).
+- Observaciones: 6.
+- Columnas: 9.
+- Unidad de medida: porcentaje ponderado.
 
-Los archivos originales de la serie histórica de PISA se conservan en la carpeta [datos_originales](../../../Martinez_PISA_evolucion/datos_originales/).
+Utilizamos la variable correspondiente a la motivación principal para leer.
+
+El indicador considera a personas con respuestas válidas a esta pregunta y se refiere a distintos tipos de textos, no exclusivamente libros.
+
+En la webstory destacamos dos motivaciones:
+
+| Motivación principal | Mujeres | Hombres |
+|---|---:|---:|
+| Gusto personal | 42,0% | 30,5% |
+| Estudios, aprendizaje u obtención de información | 47,7% | 56,4% |
+
+Resultados correspondientes a jóvenes de 15 a 29 años de nivel socioeconómico medio.
+
+### 5.4. Dificultades lectoras autopercibidas
+
+**Archivo:** `tabla_percepcion_jovenes.csv`.
+
+- Observaciones: 6.
+- Columnas: 7.
+- Unidad de medida: porcentaje ponderado.
+
+Seleccionamos cinco dimensiones relacionadas con la autopercepción lectora.
+
+Recodificamos las respuestas de desacuerdo y mucho desacuerdo con las afirmaciones sobre las capacidades lectoras como indicadores de dificultades declaradas.
+
+Para calcular los porcentajes utilizamos las respuestas válidas de cada dimensión y los factores de expansión positivos.
+
+| Dificultad | Mujeres | Hombres |
+|---|---:|---:|
+| Comprensión | 11,2% | 10,6% |
+| Concentración | 18,2% | 24,6% |
+| Paciencia | 16,1% | 24,0% |
+| Ritmo | 5,2% | 9,0% |
+| Visión | 13,1% | 7,5% |
+
+Resultados correspondientes a jóvenes de 15 a 29 años de nivel socioeconómico medio.
+
+Estos resultados nos permitieron observar que, pese a presentar indicadores favorables de frecuencia y motivación lectora, las mujeres no declaran una ventaja igualmente clara en comprensión.
+
+### 5.5. Limitaciones
+
+Los niveles socioeconómicos de esta encuesta corresponden a una clasificación distinta del índice ESCS utilizado por PISA.
+
+Por lo tanto, el nivel socioeconómico medio no equivale directamente al tercer quintil de PISA.
+
+Las dificultades lectoras corresponden a percepciones personales y no a evaluaciones objetivas de competencias.
+
+Las personas encuestadas tampoco corresponden necesariamente a los estudiantes evaluados por PISA.
+
+## 6. Relación entre las bases y las visualizaciones
+
+| Visualización | Tabla de respaldo |
+|---|---|
+| Evolución de las brechas de género | tabla_puntajes.csv |
+| Evolución de los puntajes | tabla_puntajes.csv |
+| Estudiantes bajo el nivel 2 | tabla_nivel2.csv |
+| Frecuencia lectora | tabla_jovenes.csv |
+| Motivaciones lectoras | tabla_motivos_jovenes.csv |
+| Promedio y mediana | tabla_ocio_jovenes.csv |
+| Distribución de libros leídos | tabla_distribucion_ocio_jovenes.csv |
+| Concentración del volumen de lectura | tabla_concentracion_lectora.csv |
+| Ejercicio de sensibilidad | tabla_sensibilidad.csv |
+| Dificultades lectoras | tabla_percepcion_jovenes.csv |
+
+El esquema de los quintiles cumple una función explicativa.
+
+Los collages de portadas literarias son recursos ilustrativos y no corresponden a información extraída de las encuestas.
+
+## 7. Bases exploradas y decisiones editoriales
+
+Durante el semestre trabajamos también con una serie histórica de los resultados nacionales de PISA y con otras tablas relacionadas con las dificultades lectoras según nivel socioeconómico.
+
+Decidimos no incorporar todas estas visualizaciones en la versión definitiva, porque buscábamos construir un recorrido más enfocado en nuestra pregunta de investigación.
+
+La serie histórica nacional y las tablas complementarias forman parte del proceso de exploración, pero no constituyen los principales insumos de la webstory definitiva.
+
+No utilizamos resultados correspondientes a PISA 2025, debido a que su procedencia y publicación oficial no fueron verificadas durante nuestra investigación.
+
+## 8. Código y reproducibilidad
+
+El procesamiento fue realizado mediante Python y Pandas en Google Colab.
+
+[Notebook definitivo de investigación](../codigo/Investigacion_lectura_Chile.ipynb)
+
+En el notebook se documentan los procedimientos de carga de archivos, selección de variables, filtros, ponderaciones, cruces, cálculos y exportación de resultados.
+
+Para ejecutar nuevamente el notebook es necesario disponer de las tres bases de entrada y sus respectivos diccionarios.
+
+Las visualizaciones fueron implementadas mediante Altair, SVG, HTML y JavaScript.
+
+- [Código HTML de la webstory](../../../docs/index.html)
+- [Visualización de Altair](../../../docs/brechas_pisa_altair.html)
+- [Webstory publicada](https://jacintabulnes.github.io/pisa-chile-educacion/)
+
+## 9. Fuentes de información
+
+### PISA
+
+- [Programa PISA — OCDE](https://www.oecd.org/en/about/programmes/pisa.html)
+
+### Encuesta de Comportamiento Lector 2014
+
+- [Base de datos](https://plandelectura.cultura.gob.cl/wp-content/files_mf/1557520923BaseMaestraECL2014.sav)
+- [Manual de análisis de datos](https://plandelectura.cultura.gob.cl/wp-content/uploads/2015/04/ManualAnalisisdeDatos.pdf)
+
+### Encuesta Nacional de Participación Cultural y Comportamiento Lector 2024
+
+- [Base de datos](https://www.cultura.gob.cl/wp-content/uploads/2025/08/enpccl_puf.dta)
+- [Diccionario de variables](https://observatorio.cultura.gob.cl/wp-content/uploads/2025/10/Diccionario-de-Variables-ENPCCL-2024.pdf)
+- [Manual de usuario](https://observatorio.cultura.gob.cl/wp-content/uploads/2025/10/Manual-de-Usuario-de-la-BBDD-ENPCCL-2024.pdf)
+
+## 10. Consideraciones finales
+
+El procesamiento de las bases nos permitió identificar resultados que no eran visibles al observar únicamente las brechas de género o los promedios de libros leídos.
+
+En particular, encontramos que el aumento del promedio femenino de libros convive con una disminución de la mediana y una concentración importante del volumen de lectura.
+
+Sin embargo, las fuentes utilizadas estudian poblaciones distintas y presentan diferencias metodológicas.
+
+Por esta razón, nuestra investigación tiene un carácter exploratorio y descriptivo. Los resultados permiten plantear preguntas sobre los hábitos lectores y la comprensión lectora, pero no establecer relaciones causales entre ambos fenómenos.
+
+## 11. Respaldo de las bases de entrada
+
+
+Para facilitar la revisión y reproducción de la investigación, incorporamos las bases de entrada, sus diccionarios y los resultados del procesamiento dentro de la Entrega 06.
+
+- [Bases de entrada y diccionarios](bases_entrada/)
+- [Resultados del procesamiento](resultados_webstory_definitivo/)
+- [Análisis complementarios y comprobaciones](analisis_complementarios/)
+- [Notebook definitivo](../codigo/Investigacion_lectura_Chile.ipynb)
+- [Repositorio general del proyecto](https://github.com/Jacintabulnes/pisa-chile-educacion)
+
+
+## 12. Revisión final
+
+Durante el desarrollo de la webstory revisamos el funcionamiento de los gráficos interactivos, los selectores y la carga de imágenes.
+
+También contrastamos las principales cifras del reportaje con las tablas obtenidas mediante el procesamiento de los datos.
+
+Después de publicar los cambios definitivos, corresponde comprobar nuevamente el funcionamiento de la webstory, sus enlaces y la disponibilidad de los archivos de respaldo.

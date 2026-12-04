@@ -1,21 +1,25 @@
 
 # Análisis del diseño y la historia
 
-**Proyecto:** Lectura en Chile: cuando cerrar las brechas no significa avanzar.
+**Proyecto:** Lectura en Chile: La paradoja de la lectura femenina.
 
 **Integrantes:** Jacinta Bulnes y Sofía Martínez.
 
 ## 1. Propuesta narrativa
 
-Nuestra webstory busca explicar cómo han evolucionado las desigualdades en comprensión lectora en Chile y qué significa realmente la disminución de algunas de estas brechas.
+Nuestra webstory busca explorar una aparente contradicción: mientras la ventaja femenina en comprensión lectora se reduce, las jóvenes lectoras declaran leer, en promedio, casi el doble de libros que hace una década.
 
 Durante las primeras entregas, nuestra investigación se concentraba en analizar las diferencias de género y nivel socioeconómico como dos subhistorias separadas. Sin embargo, a partir de la retroalimentación de la profesora, nos dimos cuenta de que ambas terminaban comunicando conclusiones similares.
 
-Para la versión final decidimos construir una sola historia, utilizando la reducción de las brechas como el conflicto central del reportaje.
+Decidimos cruzar estas variables y encontramos un caso particularmente interesante: lo ocurrido con las mujeres y los hombres del tercer quintil socioeconómico entre 2018 y 2022.
 
-El análisis de las bases de datos nos permitió identificar un caso particularmente interesante: lo ocurrido con las mujeres y los hombres del tercer quintil socioeconómico entre 2018 y 2022.
+En un principio, este hallazgo constituía el centro de nuestra historia. Sin embargo, al profundizar en las encuestas de comportamiento lector, encontramos nuevos resultados que nos llevaron a modificar nuevamente el enfoque.
 
-A partir de este hallazgo, reorganizamos la webstory para que cada sección aportara información nueva y permitiera profundizar en el problema.
+La diferencia entre el promedio y la mediana de libros leídos, junto con la concentración del volumen de lectura en un grupo reducido de lectoras, nos permitió construir una historia que va más allá de los resultados escolares.
+
+Decidimos utilizar PISA como punto de partida y las encuestas de comportamiento lector como una oportunidad para explorar distintas dimensiones del problema.
+
+Nuestra intención no es entregar una explicación definitiva sobre el deterioro de la comprensión lectora, sino construir un recorrido de preguntas y descubrimientos respaldados por los datos.
 
 ## 2. Referentes
 
@@ -37,150 +41,179 @@ Carla representa a una persona interesada en la educación y los aprendizajes es
 
 Felipe representa a un lector interesado en asuntos públicos, que busca comprender los problemas sociales mediante información respaldada por datos y fuentes verificables.
 
-Ambos arquetipos nos ayudaron a definir una webstory que pudiera ser comprendida por personas sin conocimientos previos sobre PISA.
+Ambos arquetipos nos ayudaron a definir una webstory que pudiera ser comprendida por personas sin conocimientos previos sobre PISA o análisis estadístico.
 
 ### Objetivos del usuario
 
-- Comprender el estado de la comprensión lectora en Chile.
-- Conocer cómo han evolucionado los resultados de los estudiantes.
-- Entender por qué una disminución de las brechas no siempre representa una mejora.
-- Explorar las diferencias entre grupos de género y nivel socioeconómico.
-- Comprender las implicancias educativas de los resultados.
+- Comprender cómo han evolucionado las brechas de género en comprensión lectora.
+- Explorar las diferencias entre distintos grupos socioeconómicos.
+- Entender por qué la disminución de una brecha no siempre representa una mejora.
+- Conocer los cambios en los hábitos lectores de las jóvenes chilenas.
+- Comprender las diferencias entre el promedio, la mediana y la distribución de los datos.
+- Participar en ejercicios interactivos que permitan explorar los resultados.
 - Acceder a las fuentes y conocer cómo se realizó la investigación.
 
 ## 4. Estructura narrativa de la webstory
 
 ### 4.1. Portada
 
-La portada introduce el tema de la investigación mediante el titular, la bajada y los elementos de nuestra identidad visual.
+La portada introduce la contradicción que orienta nuestra investigación.
 
-Buscamos generar interés en el lector sin adelantar todos los resultados de la investigación.
+Por una parte, las jóvenes lectoras declaran leer más libros en promedio que hace una década. Por otra, los resultados de PISA muestran una reducción de la ventaja femenina en comprensión lectora.
 
-Desde el comienzo, el titular plantea una contradicción que se desarrolla a lo largo del reportaje.
+Buscamos generar interés sin adelantar todos los descubrimientos del reportaje.
 
-### 4.2. Contexto nacional
+### 4.2. Cuando acercarse no significa avanzar
 
-La historia comienza mostrando la evolución de los resultados de comprensión lectora en Chile.
+Comenzamos cuestionando una interpretación habitual de las brechas educativas: la idea de que una menor distancia entre dos grupos siempre representa una mejora.
 
-Consideramos necesario presentar primero el contexto general, para que el lector pueda comprender que los cambios en las brechas ocurren dentro de un escenario de deterioro del rendimiento nacional.
+Incorporamos una explicación gráfica de los quintiles socioeconómicos y una visualización interactiva de las brechas de género.
 
-El gráfico de evolución temporal permite visualizar esta trayectoria y establece el punto de partida de nuestra investigación.
+El objetivo es entregar al lector las herramientas necesarias para comprender el problema antes de profundizar en un caso específico.
 
-### 4.3. La paradoja de las brechas
+### 4.3. El retroceso del tercer quintil
 
-Una vez presentado el contexto nacional, introducimos el conflicto central de la webstory.
+A partir de la comparación entre los cinco quintiles, centramos nuestra atención en lo ocurrido entre 2018 y 2022 en el tercer quintil.
 
-Habitualmente, la disminución de una brecha se interpreta como una señal positiva. Sin embargo, nuestros resultados muestran que esta reducción también puede producirse cuando retrocede el grupo que anteriormente obtenía mejores resultados.
+Mostramos las trayectorias de los puntajes femeninos y masculinos y complementamos este análisis con el porcentaje de estudiantes bajo el nivel 2 de comprensión lectora.
 
-Esta sección busca cuestionar esa interpretación inicial y preparar al lector para el hallazgo principal.
+Este hallazgo constituye el punto de partida de las preguntas que desarrollamos posteriormente.
 
-### 4.4. Explicación de los quintiles
+### 4.4. Más allá de las evaluaciones escolares
 
-Antes de presentar las comparaciones por nivel socioeconómico, incorporamos un recurso gráfico que explica qué son los quintiles.
+En esta parte realizamos una transición entre PISA y las encuestas de comportamiento lector.
 
-Esta decisión responde a la necesidad de evitar que el lector tenga que conocer previamente conceptos estadísticos para comprender la historia.
+Nos preguntamos si el retroceso observado en los resultados escolares podría estar acompañado por una pérdida de interés en la lectura.
 
-La explicación permite identificar los cinco grupos y entender la posición del tercer quintil dentro de la distribución socioeconómica analizada.
+Sin embargo, al explorar la frecuencia y las motivaciones lectoras de las jóvenes, encontramos resultados que nos llevaron a cuestionar esa posibilidad.
 
-### 4.5. El caso del tercer quintil
+Decidimos explicitar que las encuestas estudian poblaciones diferentes y que sus resultados no pueden equipararse directamente.
 
-Esta sección constituye el centro de nuestra investigación.
+### 4.5. Una década de cambios: de cinco a diez libros al año
 
-A través de una visualización interactiva, mostramos cómo evolucionaron los puntajes de hombres y mujeres según su nivel socioeconómico.
+Esta sección introduce uno de los principales descubrimientos de nuestra investigación.
 
-Destacamos especialmente el tercer quintil, donde la ventaja femenina desapareció entre 2018 y 2022.
+Para representar la cantidad de libros leídos por ocio, utilizamos estanterías interactivas que permiten comparar los resultados de 2014 y 2024.
 
-La comparación permite observar que este cambio no se produjo únicamente por una mejora en el rendimiento masculino, sino también por una caída en los resultados de las mujeres.
+En un primer momento, el aumento del promedio femenino parece una buena noticia. Sin embargo, al cambiar el indicador y observar la mediana, el lector descubre que esta disminuyó.
 
-Decidimos concentrarnos en este caso porque permite explicar de manera concreta la paradoja que plantea nuestro titular.
+La interacción permite comunicar esta contradicción de una manera visual, sin depender únicamente de una explicación estadística.
 
-### 4.6. Las consecuencias del deterioro lector
+### 4.6. Dos formas de vivir la lectura
 
-Consideramos que hablar únicamente de puntajes puede resultar abstracto para una persona que no conoce PISA.
+Después de comparar el promedio y la mediana, incorporamos una visualización de la distribución de libros leídos.
 
-Por esta razón, incorporamos una explicación sobre el nivel 2 de comprensión lectora y una visualización que permite explorar el porcentaje de estudiantes que no alcanza este nivel.
+Esta sección busca mostrar que las experiencias lectoras de las jóvenes no son homogéneas.
 
-Retomamos el caso de las mujeres del tercer quintil para mostrar que la caída de sus puntajes también coincide con un aumento de estudiantes bajo el nivel básico.
+Mientras aumenta la proporción de lectoras que declara leer pocos libros, también aumenta la presencia de lectoras más intensivas.
 
-Además, destacamos la situación de los hombres del primer quintil, donde cerca de la mitad no alcanza este nivel de competencia lectora.
+El objetivo es que el lector comprenda por qué el promedio puede ocultar diferencias importantes dentro de un mismo grupo.
 
-Esta sección permite dimensionar el problema desde una perspectiva educativa y no solamente estadística.
+### 4.7. Pocas lectoras, muchos libros
 
-### 4.7. Hábitos lectores
+Para representar la concentración del volumen de lectura utilizamos cuadrículas pictográficas.
 
-Hacia el final del reportaje incorporamos información proveniente de las encuestas de comportamiento lector de 2014 y 2024.
+El contraste entre la proporción de lectoras intensivas y la proporción de libros que concentran permite dimensionar visualmente el hallazgo.
 
-Decidimos presentar estos resultados mediante cifras destacadas, evitando incorporar nuevas visualizaciones complejas que pudieran desviar la atención del hallazgo principal.
+A través de este recurso buscamos comunicar una relación estadística que podría resultar difícil de comprender si se presentara únicamente mediante porcentajes.
 
-Aunque estas encuestas no siguen a los mismos estudiantes de PISA y no permiten explicar directamente la caída del rendimiento, plantean la necesidad de considerar dimensiones más profundas y estructurales en nuestra relación con la lectura.
+### 4.8. ¿Y si contamos los libros de otra manera?
 
-### 4.8. Conclusión
+En esta sección invitamos al lector a participar en un ejercicio hipotético.
 
-La conclusión retoma la pregunta planteada al comienzo de la webstory.
+Mediante un recurso interactivo puede observar cómo cambia el promedio cuando se aplican distintos límites a la cantidad de libros contabilizados por persona.
 
-Buscamos mostrar que reducir las diferencias entre grupos no necesariamente significa que el sistema educativo esté avanzando.
+Recuperamos las estanterías utilizadas anteriormente para mantener la continuidad visual.
 
-El caso del tercer quintil permite comprender que una menor brecha puede coexistir con un deterioro de los aprendizajes.
+El objetivo no es cuestionar las respuestas de las lectoras intensivas, sino mostrar cuánto influyen las cantidades más elevadas en el promedio.
 
-A partir de esta reflexión, ampliamos la discusión hacia la importancia de fortalecer las competencias lectoras de los estudiantes.
+### 4.9. ¿Todos los libros cuentan la misma historia?
 
-### 4.9. Metodología y fuentes
+Después de explorar cuántos libros leen las jóvenes, decidimos introducir una pregunta diferente: ¿qué significa contabilizar todos los libros de la misma manera?
+
+Incorporamos dos collages de portadas literarias, uno compuesto por clásicos y otro por novelas nacidas en Wattpad.
+
+Estos recursos permiten introducir visualmente una reflexión sobre las distintas experiencias lectoras.
+
+No buscamos establecer una jerarquía entre tipos de literatura ni afirmar que las jóvenes encuestadas hayan leído esos títulos.
+
+La intención es mostrar que existen dimensiones de la lectura que no podemos conocer únicamente a partir de la cantidad de libros leídos.
+
+### 4.10. Entre leer y comprender
+
+Para cerrar el recorrido de datos, incorporamos una comparación de las dificultades lectoras autopercibidas.
+
+Los resultados permiten observar que, aunque las mujeres declaran menos dificultades en algunas dimensiones, las diferencias en comprensión autopercibida son reducidas.
+
+Esta sección recupera la pregunta inicial del reportaje y permite reflexionar sobre la relación entre disfrutar de la lectura, leer frecuentemente y comprender lo leído.
+
+### 4.11. Lo que esconden los números
+
+La conclusión reúne los principales descubrimientos realizados durante la investigación.
+
+En lugar de entregar una respuesta definitiva, retomamos las preguntas que surgieron a partir de los datos.
+
+Buscamos que el lector termine el recorrido cuestionando qué significa realmente que las jóvenes estén leyendo más y qué dimensiones quedan fuera de los indicadores utilizados para describir sus hábitos lectores.
+
+### 4.12. Metodología y fuentes
 
 La información metodológica permite que el lector conozca las bases utilizadas, los procedimientos de análisis y las limitaciones de nuestra investigación.
 
-También buscamos facilitar el acceso al repositorio del proyecto, donde se encuentran los datos procesados, el código y la documentación complementaria.
+También incorporamos enlaces a las fuentes originales y al repositorio, donde se encuentran los datos procesados, el código y la documentación complementaria.
 
 ## 5. Recorrido del usuario
 
-En la versión final decidimos priorizar un recorrido más lineal.
+En la versión definitiva priorizamos una navegación vertical y lineal.
 
-La estructura narrativa es la siguiente:
+La estructura narrativa sigue el siguiente recorrido:
 
-Portada → Contexto nacional → Paradoja de las brechas → Explicación de los quintiles → Hallazgo del tercer quintil → Nivel básico de comprensión lectora → Hábitos lectores → Conclusión → Metodología y fuentes.
+Portada → Brechas de género → Tercer quintil → Competencias lectoras básicas → Frecuencia y motivaciones → Promedio y mediana → Distribución → Concentración → Análisis de sensibilidad → Tipos de lectura → Comprensión autopercibida → Conclusión → Metodología.
 
-A diferencia de la versión anterior, evitamos dividir la historia en dos grandes recorridos independientes.
+Cada sección surge de una pregunta planteada por los resultados anteriores.
 
-Esta modificación permite que el lector comprenda progresivamente el problema y que cada sección entregue las herramientas necesarias para interpretar la siguiente.
+Esta organización permite que el lector acompañe el proceso de descubrimiento que realizamos durante nuestra investigación.
 
-La interactividad complementa este recorrido, permitiendo explorar otros grupos sin perder el hilo central del reportaje.
+La interactividad ofrece posibilidades de exploración dentro de cada sección, sin obligar al usuario a abandonar el recorrido principal.
 
 ## 6. Decisiones periodísticas y estilo narrativo
 
 ### 6.1. Titular
 
-**Lectura en Chile: cuando cerrar las brechas no significa avanzar.**
+**Lectura en Chile: La paradoja de la lectura femenina.**
 
-Elegimos este titular porque sintetiza la principal contradicción identificada durante nuestra investigación.
+Elegimos este titular porque permite reunir las dos dimensiones principales de nuestra investigación: la comprensión lectora y los hábitos de lectura.
 
-Buscamos cuestionar la idea de que una disminución de las desigualdades siempre constituye una mejora en los resultados educativos.
+A diferencia del título anterior, no limita la historia a la disminución de las brechas educativas.
 
-El titular no adelanta todas las cifras, sino que plantea una pregunta implícita que se responde a medida que avanza la historia.
+La palabra paradoja introduce una contradicción que se desarrolla progresivamente a lo largo del reportaje.
 
 ### 6.2. Bajada
 
-La bajada introduce la paradoja que organiza el reportaje y entrega el contexto necesario para comprender su relevancia.
+Las jóvenes declaran leer casi el doble de libros en promedio que hace una década. Sin embargo, detrás de esta aparente buena noticia se esconden realidades lectoras muy distintas. Mientras la ventaja femenina en comprensión lectora se reduce, ¿qué significa realmente que las mujeres estén leyendo más?
 
-Decidimos evitar una explicación demasiado extensa en la portada, reservando los datos específicos para las secciones posteriores.
+La bajada presenta la tensión que orienta la investigación y anticipa que el promedio puede ocultar diferencias importantes.
 
 ### 6.3. Subtítulos y textos
 
-Utilizamos subtítulos para organizar las distintas etapas de la investigación y orientar al lector.
+Utilizamos subtítulos que introducen preguntas, contrastes y nuevos descubrimientos.
 
-Los textos que acompañan las visualizaciones buscan explicar por qué los resultados son relevantes, en lugar de limitarse a repetir las cifras que aparecen en los gráficos.
+Los textos buscan explicar por qué los resultados son relevantes, en lugar de limitarse a repetir las cifras de los gráficos.
 
-También incorporamos explicaciones de conceptos como los quintiles y los niveles de competencia lectora, procurando mantener un lenguaje accesible.
+A partir de la retroalimentación de la profesora, decidimos utilizar un tono más exploratorio y sugerente.
+
+Dado que las fuentes tienen metodologías diferentes, evitamos presentar las relaciones entre sus resultados como explicaciones definitivas.
+
+Expresiones como "quizás", "podría" y "pareciera" nos permiten plantear interpretaciones y preguntas sin atribuirles una certeza que los datos no respaldan.
 
 ## 7. Identidad visual
 
 Para la versión definitiva mantuvimos como referencia el manual de identidad desarrollado durante las entregas anteriores.
 
-Buscamos construir una estética editorial relacionada con la lectura y la educación, utilizando colores cálidos, tipografías legibles y recursos gráficos sencillos.
+Buscamos construir una estética editorial relacionada con la lectura, utilizando colores cálidos, tipografías legibles y recursos gráficos vinculados con los libros.
 
 ### 7.1. Paleta de colores
 
-La paleta definida en nuestro manual de identidad es la siguiente:
-
-| Color | Código | Aplicación propuesta |
+| Color | Código | Aplicación |
 |---|---|---|
 | Beige arena | #E5CEB1 | Portada y fondos secundarios |
 | Rojo cereza | #C81F32 | Botones, cifras y elementos destacados |
@@ -190,7 +223,7 @@ La paleta definida en nuestro manual de identidad es la siguiente:
 
 Los tonos claros buscan facilitar la lectura de textos extensos, mientras que los colores más intensos permiten establecer jerarquías y destacar información relevante.
 
-La paleta contribuye a mantener una identidad reconocible a lo largo del reportaje.
+Mantener una paleta común permite integrar visualizaciones de distintos formatos dentro de una misma propuesta editorial.
 
 ### 7.2. Tipografía
 
@@ -198,67 +231,75 @@ Nuestra propuesta tipográfica combina fuentes con y sin serifas.
 
 En el manual de identidad definimos Liberation Serif para los títulos y DejaVu Sans para los textos informativos, considerando Georgia y Arial como alternativas disponibles en los navegadores.
 
-Esta combinación busca diferenciar los titulares periodísticos del contenido informativo y establecer una jerarquía visual clara.
-
-Las tipografías con serifas aportan un carácter editorial relacionado con la lectura, mientras que las fuentes sin serifas facilitan la lectura de textos explicativos y elementos de navegación.
+Las tipografías con serifas aportan un carácter editorial relacionado con la lectura, mientras que las fuentes sin serifas facilitan la lectura de textos explicativos, etiquetas y elementos interactivos.
 
 ### 7.3. Logo
 
-El logo desarrollado durante las entregas anteriores forma parte de la identidad gráfica del proyecto.
+El logo desarrollado durante las entregas anteriores forma parte del proceso de construcción de la identidad gráfica del proyecto.
 
-Su función es identificar visualmente la investigación y mantener la continuidad entre los distintos materiales desarrollados durante el semestre.
+Su diseño y justificación se encuentran documentados en el manual de identidad visual.
 
-### 7.4. Fotografías
+### 7.4. Recursos gráficos
 
-Las fotografías relacionadas con la educación, los estudiantes y la lectura cumplen una función contextual dentro del reportaje.
+Durante el desarrollo de la webstory decidimos dar mayor protagonismo a recursos relacionados directamente con el tema de la investigación.
 
-Buscamos que estos recursos permitan generar pausas visuales y recordar que detrás de los resultados estadísticos existen experiencias educativas y sociales.
+Las estanterías permiten representar cantidades de libros de una manera cercana al lector.
 
-Las fotografías tienen una función ilustrativa y no constituyen evidencia directa de los resultados de nuestra investigación.
+Las cuadrículas permiten visualizar proporciones y relaciones de concentración.
+
+Los collages introducen una dimensión cultural y cotidiana que complementa el análisis estadístico.
+
+Estos recursos buscan construir un lenguaje visual propio, en lugar de utilizar únicamente gráficos estadísticos convencionales.
 
 ## 8. Diseño de información
 
 Uno de los principales desafíos del proyecto fue presentar información estadística sin dificultar la lectura de la historia.
 
-Para la versión final priorizamos seis recursos visuales:
+En la versión definitiva incorporamos diez visualizaciones interactivas y recursos gráficos complementarios.
 
 | Recurso | Objetivo comunicativo |
 |---|---|
-| Evolución nacional de comprensión lectora | Mostrar el deterioro del rendimiento nacional |
-| Comparación de puntajes por género y quintil | Explorar las trayectorias de los grupos e identificar el caso del tercer quintil |
-| Estudiantes bajo el nivel 2 | Dimensionar las dificultades de comprensión lectora |
 | Esquema de los quintiles | Explicar la clasificación socioeconómica |
-| Cifras sobre hábitos lectores | Contextualizar los cambios en las prácticas de lectura |
-| Cifra destacada del primer quintil | Comunicar la magnitud del problema en un grupo especialmente afectado |
+| Evolución de las brechas mediante Altair | Identificar los cambios en la distancia entre hombres y mujeres |
+| Evolución de los puntajes | Comprender qué ocurre con cada grupo |
+| Estudiantes bajo el nivel 2 | Dimensionar las dificultades de comprensión lectora |
+| Frecuencia lectora | Explorar la relación de las jóvenes con la lectura |
+| Motivaciones lectoras | Comprender por qué declaran leer |
+| Estanterías de promedio y mediana | Descubrir las diferencias entre ambos indicadores |
+| Distribución de libros | Mostrar la diversidad de experiencias lectoras |
+| Cuadrículas de concentración | Representar la influencia de las lectoras intensivas |
+| Ejercicio de sensibilidad | Explorar cuánto cambia el promedio bajo distintos escenarios |
+| Collages literarios | Reflexionar sobre las dimensiones cualitativas de la lectura |
+| Dificultades autopercibidas | Recuperar la discusión sobre la comprensión lectora |
 
-Decidimos combinar gráficos interactivos con recursos explicativos y cifras destacadas.
+La selección de estos recursos responde a la función que cumple cada uno dentro del relato.
 
-No todos los resultados requieren una visualización compleja. En algunos casos, una cifra acompañada de una explicación breve permite comunicar el mensaje de manera más directa.
-
-El análisis detallado de cada recurso se encuentra en el documento de visualizaciones de esta entrega.
+El análisis detallado de las visualizaciones se encuentra en el documento correspondiente de esta entrega.
 
 ## 9. Diseño de interacción
 
-La interactividad busca entregar al usuario la posibilidad de explorar los datos sin interrumpir la lectura del reportaje.
+La interactividad busca que el usuario participe en el descubrimiento de los resultados.
 
-Los principales recursos de exploración son:
-
-| Recurso | Función |
+| Recurso interactivo | Función |
 |---|---|
-| Selector de quintil | Explorar las diferencias según nivel socioeconómico |
-| Selector de período | Comparar los resultados de distintos años |
-| Selector de género, cuando corresponde | Observar las diferencias entre hombres y mujeres |
-| Enlaces a fuentes y documentación | Profundizar en el respaldo de la investigación |
+| Selección de quintiles en Altair | Destacar las trayectorias de distintos grupos |
+| Selectores de los gráficos PISA | Explorar los resultados por grupos y períodos |
+| Selectores de hábitos lectores | Comparar las características de distintos grupos |
+| Alternancia entre promedio y mediana | Descubrir dos interpretaciones de los mismos datos |
+| Comparación entre hombres y mujeres | Explorar diferencias en los hábitos lectores |
+| Cuadrículas interactivas | Dimensionar la concentración del volumen de lectura |
+| Selección de límites de libros | Observar los cambios en el promedio |
+| Enlaces y apartados metodológicos | Consultar el respaldo de la investigación |
 
-La historia destaca el tercer quintil como caso principal, pero los gráficos permiten que el lector explore los resultados de otros grupos.
+Uno de los principales cambios respecto de las versiones anteriores fue incorporar interacciones que no solo permiten consultar información adicional, sino que también cumplen una función narrativa.
 
-De esta manera, la interactividad no reemplaza la narración periodística, sino que la complementa.
+El ejercicio del promedio y la mediana es un ejemplo de esto: la acción del usuario permite descubrir una contradicción que constituye una parte central del reportaje.
 
 ## 10. Adaptación a diferentes pantallas
 
-La webstory fue desarrollada utilizando HTML, CSS y JavaScript.
+La webstory fue desarrollada utilizando HTML, CSS y JavaScript, incorporando una visualización realizada mediante Altair.
 
-Uno de nuestros objetivos de diseño fue que la página pudiera ser consultada tanto desde computadores como desde dispositivos móviles.
+Uno de nuestros objetivos fue que la página pudiera consultarse desde computadores y dispositivos móviles.
 
 Para ello, consideramos aspectos como:
 
@@ -266,46 +307,47 @@ Para ello, consideramos aspectos como:
 - La reorganización de los bloques de contenido.
 - La distribución de imágenes y gráficos.
 - La legibilidad de las cifras y los elementos interactivos.
-- La accesibilidad de los botones y enlaces.
+- La facilidad de uso de botones y selectores.
 
-La comprobación definitiva del funcionamiento en distintos tamaños de pantalla forma parte de las pruebas finales del proyecto.
+La comprobación del funcionamiento de la versión publicada en distintos tamaños de pantalla forma parte de las pruebas finales del proyecto.
 
 ## 11. Evolución respecto de las entregas anteriores
 
 | Aspecto | Entregas anteriores | Entrega 06 |
 |---|---|---|
-| Narrativa | Dos subhistorias sobre género y nivel socioeconómico | Una historia central organizada de manera progresiva |
-| Hipótesis | Desigualdades educativas y posibles consecuencias de la pandemia | La reducción de las brechas no necesariamente representa una mejora |
-| Hallazgo | Comparaciones generales entre grupos | Análisis específico del tercer quintil |
-| Visualizaciones | Mayor cantidad de comparaciones y dimensiones | Selección de recursos que respaldan el hallazgo principal |
-| Interactividad | Distintas posibilidades de exploración y navegación | Exploración complementaria a una historia más lineal |
-| Quintiles | Concepto utilizado en las comparaciones | Explicación gráfica previa al análisis |
-| Hábitos lectores | Parte de las subhistorias | Información contextual hacia el final del reportaje |
-| Datos | Mayor dependencia inicial de resultados publicados | Mayor protagonismo del procesamiento y análisis de las bases de datos |
+| Narrativa | Dos subhistorias independientes | Una secuencia de preguntas y descubrimientos |
+| Hipótesis | Posibles consecuencias de la pandemia | Exploración de las contradicciones entre hábitos lectores y comprensión |
+| PISA | Centro de la investigación | Punto de partida del reportaje |
+| Hábitos lectores | Información complementaria | Parte central de la investigación |
+| Hallazgos | Comparaciones generales entre grupos | Brechas, distribución, concentración y sensibilidad |
+| Visualizaciones | Principalmente gráficos estadísticos | Gráficos, estanterías, cuadrículas y collages |
+| Interactividad | Exploración de datos adicionales | Participación en el descubrimiento de los resultados |
+| Redacción | Interpretaciones más categóricas | Tono exploratorio y sugerente |
+| Datos | Mayor dependencia inicial de resultados publicados | Mayor protagonismo del procesamiento de registros individuales |
 
-Uno de los cambios más importantes fue dejar de utilizar la pandemia como explicación central del deterioro lector.
+Uno de los cambios más importantes fue reconocer las limitaciones de las fuentes utilizadas.
 
-Aunque constituye un antecedente relevante, nuestras bases de datos no permiten establecer una relación causal directa entre la pandemia y los cambios observados.
+Inicialmente buscábamos explicar el deterioro lector mediante factores como la pandemia. Sin embargo, comprendimos que nuestras bases no permitían establecer este tipo de relaciones causales.
 
-Preferimos concentrarnos en los hallazgos que podemos respaldar mediante los resultados analizados.
+La retroalimentación recibida nos ayudó a construir una historia con una intención periodística más clara, sin presentar nuestras interpretaciones como verdades absolutas.
 
 ## 12. Reflexión final
 
 Durante el semestre comprendimos que el diseño de una webstory no consiste solamente en presentar información de manera atractiva.
 
-También implica decidir qué datos son relevantes, cómo organizarlos y qué recursos permiten comunicar mejor una historia.
+También implica decidir qué preguntas queremos plantear, qué datos permiten explorarlas y cómo podemos organizar los resultados para que el lector participe en ese proceso.
 
-La retroalimentación recibida nos ayudó a reconocer que no necesitábamos incorporar todas las dimensiones investigadas con la misma profundidad.
+Uno de los aprendizajes más importantes fue descubrir que los indicadores estadísticos pueden comunicar historias diferentes dependiendo de cómo se construyan y se interpreten.
 
-Por esta razón, decidimos priorizar el hallazgo del tercer quintil y utilizar el resto de los recursos para contextualizarlo, explicarlo y dimensionar sus consecuencias.
+La comparación entre el promedio y la mediana, el análisis de concentración y el ejercicio de sensibilidad nos permitieron transformar una observación inicial en una investigación más específica.
 
-Nuestro objetivo final fue construir una historia que pudiera ser comprendida por personas sin conocimientos especializados y que, al mismo tiempo, permitiera explorar los datos que respaldan nuestra investigación.
+Nuestro objetivo final fue construir una historia visual que no solo entregara información, sino que también invitara al lector a cuestionar lo que aparentemente muestran los números.
 
 ## 13. Recursos y enlaces
 
 ### Webstory publicada
 
-[Lectura en Chile: cuando cerrar las brechas no significa avanzar](https://jacintabulnes.github.io/pisa-chile-educacion/)
+[Lectura en Chile: La paradoja de la lectura femenina](https://jacintabulnes.github.io/pisa-chile-educacion/)
 
 ### Recursos de diseño
 
@@ -315,11 +357,12 @@ Nuestro objetivo final fue construir una historia que pudiera ser comprendida po
 
 - [README de la Entrega 06](../README.md)
 - [Análisis de las visualizaciones](../visualizaciones/analisis_visualizaciones.md)
+- [Fichas técnicas](../visualizaciones/base_datos/fichas_tecnicas.md)
 - [Bases de datos procesadas](../visualizaciones/base_datos/)
-- [Código de las visualizaciones](../visualizaciones/codigo/)
+- [Notebook definitivo](../visualizaciones/codigo/Investigacion_lectura_Chile.ipynb)
 
 ### Implementación web
 
-- [HTML](../../docs/index.html)
-- [CSS](../../docs/style.css)
-- [JavaScript](../../docs/script.js)
+- [Código de la webstory](../../docs/index.html)
+- [Visualización interactiva de Altair](../../docs/brechas_pisa_altair.html)
+- [Recursos gráficos](../../docs/imagenes/)

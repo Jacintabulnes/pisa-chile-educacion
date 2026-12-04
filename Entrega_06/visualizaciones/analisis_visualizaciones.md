@@ -1,168 +1,341 @@
 
 # Análisis de las visualizaciones
 
-## Lectura en Chile: cuando cerrar las brechas no significa avanzar
+## Lectura en Chile: La paradoja de la lectura femenina
 
 **Integrantes:** Jacinta Bulnes y Sofía Martínez.
 
 ## 1. Propuesta de visualización
 
-Las visualizaciones de nuestra webstory buscan acompañar el relato y facilitar la comprensión de los resultados que obtuvimos a partir del procesamiento de las bases de datos.
+Las visualizaciones de nuestra webstory buscan acompañar el recorrido periodístico y permitir que el lector participe en el descubrimiento de los resultados.
 
-Decidimos organizar la información desde lo más general hacia lo más específico. Primero presentamos el deterioro del rendimiento lector en Chile, para luego profundizar en las diferencias por género y nivel socioeconómico. Finalmente, incorporamos información sobre los hábitos lectores que permite ampliar la discusión.
+Durante las primeras entregas, nuestra propuesta se concentraba principalmente en mostrar el deterioro del rendimiento lector en Chile. Sin embargo, a medida que profundizamos en las bases de datos, encontramos resultados que nos llevaron a modificar tanto la historia como sus recursos gráficos.
 
-Nuestra propuesta combina tres gráficos estadísticos, dos recursos de cifras destacadas y un esquema explicativo.
+Decidimos utilizar PISA como punto de partida para posteriormente explorar los hábitos lectores de las jóvenes chilenas.
 
-## 2. Evolución del rendimiento lector nacional
+Nuestra propuesta definitiva incorpora diez visualizaciones interactivas, un esquema explicativo de los quintiles socioeconómicos y dos collages de portadas literarias.
 
-![Evolución nacional](imagenes/01_evolucion_nacional.png)
+Nos interesaba que cada recurso visual respondiera a una pregunta y, al mismo tiempo, abriera una nueva interrogante que permitiera continuar con el relato.
 
-**Tipo de visualización:** gráfico de líneas.
-
-**Fuente:** serie histórica de resultados PISA en Chile.
-
-Este gráfico muestra la evolución del puntaje promedio nacional en comprensión lectora entre 2015 y 2022. Durante este período, Chile pasó de obtener 459 puntos a 448, lo que representa una disminución de 11 puntos según las cifras redondeadas.
-
-Elegimos un gráfico de líneas porque permite identificar fácilmente la trayectoria descendente de los resultados. Incorporamos los valores sobre cada punto para facilitar su lectura y utilizamos el rojo para destacar la tendencia.
-
-Su función dentro de la historia es contextualizar el problema antes de profundizar en las diferencias entre grupos. Nos interesa que el lector comprenda que la reducción de algunas brechas ocurre en un escenario de deterioro general del rendimiento lector.
-
-## 3. Explicación de los quintiles socioeconómicos
-
-![Esquema de quintiles](imagenes/04_esquema_quintiles.png)
+## 2. Explicación de los quintiles socioeconómicos
 
 **Tipo de visualización:** esquema infográfico.
 
-Antes de presentar los resultados desagregados por nivel socioeconómico, consideramos necesario explicar qué son los quintiles y cómo se organizan.
+Antes de presentar los resultados de PISA, consideramos necesario explicar qué son los quintiles socioeconómicos.
 
-El esquema divide a los estudiantes en cinco grupos de aproximadamente igual tamaño, ordenados según el índice socioeconómico de PISA (ESCS).
+El esquema representa cinco grupos de aproximadamente igual tamaño, ordenados según el índice socioeconómico de PISA (ESCS).
 
-Utilizamos una distribución horizontal para representar el orden de los grupos, desde los menos favorecidos hasta los más favorecidos. Destacamos el tercer quintil en rojo porque es el grupo en el que profundizamos durante la investigación.
+Utilizamos una distribución horizontal para representar el orden de los grupos, desde los menos favorecidos hasta los más favorecidos. Destacamos el tercer quintil porque es el grupo en el que profundizamos posteriormente.
 
 Este recurso no busca presentar un hallazgo estadístico, sino entregar las herramientas necesarias para interpretar las siguientes visualizaciones.
 
-## 4. Evolución de la brecha de género por quintiles
+## 3. Evolución de las brechas de género
 
-![Brecha de género](imagenes/02_brecha_genero_quintiles.png)
+**Tipo de visualización:** gráfico de líneas interactivo desarrollado mediante Altair.
 
-**Tipo de visualización:** gráfico de líneas interactivo.
+**Fuente:** PISA 2012, 2015, 2018 y 2022.
 
-**Fuente:** elaboración propia a partir de los datos PISA.
+**Indicador:** diferencia entre el puntaje femenino y masculino de comprensión lectora.
+
+Este gráfico permite observar cómo ha evolucionado la distancia entre hombres y mujeres dentro de los cinco quintiles socioeconómicos.
+
+Elegimos un gráfico de líneas porque permite comparar las trayectorias de los distintos grupos a lo largo del tiempo.
+
+Incorporamos una línea horizontal en el valor cero para identificar los momentos en que la ventaja femenina desaparece en las estimaciones.
+
+La interactividad permite seleccionar los quintiles desde la leyenda y consultar los valores específicos de cada período.
+
+Su función dentro del reportaje es presentar el problema inicial: entre 2012 y 2022, la brecha se redujo en los cinco quintiles. Sin embargo, esto no necesariamente significa que ambos grupos hayan mejorado.
+
+[Visualización interactiva de Altair](../../docs/brechas_pisa_altair.html)
+
+## 4. Evolución de los puntajes de comprensión lectora
+
+**Tipo de visualización:** gráfico comparativo interactivo.
+
+**Fuente:** PISA 2012-2022.
 
 **Base procesada:** `tabla_puntajes.csv`.
 
-Esta visualización presenta el principal hallazgo de nuestra investigación. Al comparar los resultados de hombres y mujeres según nivel socioeconómico, observamos que en el tercer quintil la ventaja femenina desapareció entre 2018 y 2022.
+Después de observar la reducción de las brechas, quisimos entender qué estaba ocurriendo con los puntajes de hombres y mujeres por separado.
 
-Mientras los hombres pasaron de 438,8 a 448,8 puntos, las mujeres descendieron de 461,4 a 445,7 puntos.
+En el tercer quintil, entre 2018 y 2022, los hombres aumentaron aproximadamente diez puntos, mientras que las mujeres perdieron casi dieciséis.
 
-Lo interesante de este resultado es que la disminución de la brecha no se produjo únicamente por una mejora del grupo que inicialmente obtenía menores puntajes, sino también por el retroceso de quienes presentaban mejores resultados.
+La comparación de ambas trayectorias permite entender que la disminución de una brecha puede estar acompañada por el retroceso de uno de los grupos.
 
-Elegimos un gráfico de líneas porque permite observar simultáneamente las trayectorias de ambos grupos y el cruce que se produce entre ellas.
+Los controles interactivos permiten explorar otros quintiles y períodos, evitando que el lector tenga acceso únicamente al caso seleccionado por nosotras.
 
-Incorporamos filtros de quintil y período para que el usuario pueda explorar otros resultados y comparar lo ocurrido en distintos grupos socioeconómicos.
-
-La selección inicial corresponde al tercer quintil y al período 2018-2022, ya que permite visualizar directamente nuestro hallazgo principal.
+Esta visualización nos permite pasar de una observación general sobre las brechas a un análisis más específico de los resultados que las componen.
 
 ## 5. Estudiantes bajo el nivel básico de comprensión lectora
 
-![Estudiantes bajo el nivel 2](imagenes/03_bajo_nivel_2.png)
+**Tipo de visualización:** gráfico comparativo interactivo.
 
-**Tipo de visualización:** gráfico de líneas interactivo.
-
-**Fuente:** elaboración propia a partir de los datos PISA.
+**Fuente:** PISA 2012-2022.
 
 **Base procesada:** `tabla_nivel2.csv`.
 
-Después de analizar los puntajes promedio, quisimos observar qué ocurría con los estudiantes que no alcanzaban el nivel 2 de comprensión lectora, considerado por PISA como un umbral básico de desempeño.
+Los puntajes promedio no necesariamente permiten dimensionar las dificultades lectoras de los estudiantes. Por eso decidimos incorporar el porcentaje de quienes se encuentran bajo el nivel 2 de PISA.
 
-En el caso de las mujeres del tercer quintil, el porcentaje de estudiantes bajo este nivel aumentó de 24,7% en 2018 a 34,6% en 2022.
+En el caso de las mujeres del tercer quintil, esta proporción aumentó del 24,7% al 34,6% entre 2018 y 2022.
 
-Esto significa que el grupo pasó de tener aproximadamente una de cada cuatro estudiantes bajo el nivel básico a una de cada tres.
+La visualización permite comparar los resultados de hombres y mujeres y explorar otros grupos socioeconómicos.
 
-Utilizamos una escala porcentual de 0 a 100 para representar la proporción de estudiantes y facilitar la interpretación de los resultados.
+Su función narrativa es mostrar que el retroceso femenino observado en los puntajes también se refleja en la proporción de estudiantes que no alcanza el nivel básico de desempeño lector.
 
-La incorporación de filtros de quintil, período y género permite explorar las diferencias entre grupos y complementar el análisis de los puntajes promedio.
+A partir de este resultado surge la pregunta que orienta la siguiente parte del reportaje: ¿están las jóvenes perdiendo el interés por la lectura?
 
-Esta visualización nos permite mostrar que el retroceso observado en el tercer quintil también se refleja en el porcentaje de estudiantes que no alcanza las competencias lectoras básicas.
+## 6. Frecuencia lectora según nivel socioeconómico
 
-## 6. Desigualdad socioeconómica y competencias lectoras básicas
+**Tipo de visualización:** gráfico de barras comparativo e interactivo.
 
-![Cifra destacada Q1](imagenes/06_cifra_nivel_basico_Q1.png)
+**Fuente:** ENPCCL 2024.
 
-**Tipo de visualización:** cifra destacada.
+**Base procesada:** `tabla_jovenes.csv`.
 
-**Fuente:** elaboración propia a partir de PISA 2022.
+**Población analizada:** jóvenes de 15 a 29 años.
 
-**Base procesada:** `tabla_nivel2.csv`.
+Esta visualización compara el porcentaje de hombres y mujeres que declara leer libros al menos una vez a la semana.
 
-Además de profundizar en el tercer quintil, consideramos importante mostrar que las dificultades lectoras siguen afectando especialmente a los grupos socioeconómicos menos favorecidos.
+Elegimos las barras porque permiten comparar directamente las proporciones de ambos grupos.
 
-En 2022, el 49,8% de los hombres del primer quintil se encontraba bajo el nivel 2 de comprensión lectora.
+El usuario puede seleccionar entre los niveles socioeconómicos alto, medio y bajo.
 
-Decidimos destacar esta cifra mediante un recurso tipográfico de gran tamaño, utilizando una aproximación al 50% para facilitar su comprensión. El valor exacto se mantiene en la referencia de la visualización.
+En el nivel medio encontramos que el 52,4% de las mujeres declara leer libros al menos semanalmente, frente al 39,9% de los hombres.
 
-Optamos por este formato en lugar de incorporar otro gráfico, ya que queríamos destacar un dato puntual sin interrumpir el flujo de la narración.
+Este resultado introduce una aparente contradicción dentro de la historia: pese al retroceso femenino observado en PISA, las jóvenes encuestadas en 2024 presentan indicadores favorables de frecuencia lectora.
 
-## 7. Evolución de los hábitos lectores
+Los niveles socioeconómicos de esta encuesta no equivalen a los quintiles de PISA. Por lo tanto, la comparación tiene una finalidad exploratoria.
 
-![Hábitos lectores](imagenes/05_cifras_habitos_lectores.png)
+## 7. Motivaciones lectoras
 
-**Tipo de visualización:** cifras destacadas comparativas.
+**Tipo de visualización:** gráfico de barras comparativo e interactivo.
 
-**Fuente:** elaboración propia a partir de ECL 2014 y ENPCCL 2024.
+**Fuente:** ENPCCL 2024.
 
-Este recurso compara los porcentajes de jóvenes que declaran leer determinadas cantidades de libros al año.
+**Base procesada:** `tabla_motivos_jovenes.csv`.
 
-Entre 2014 y 2024, el porcentaje de quienes leen uno o dos libros al año pasó de 27,6% a 35,7%, mientras que el de quienes leen once libros o más aumentó de 6,0% a 16,9%.
+Además de conocer la frecuencia con la que leen las jóvenes, nos interesaba explorar sus motivaciones.
 
-Utilizamos cifras de gran tamaño y flechas para facilitar la comparación entre ambos años, sin incorporar un gráfico adicional.
+La visualización permite alternar entre el gusto personal y la lectura por estudios, aprendizaje u obtención de información.
 
-Decidimos incluir estos resultados porque permiten ampliar la discusión sobre la relación de los jóvenes con la lectura.
+Entre las jóvenes de nivel socioeconómico medio, un 42% menciona el gusto como su principal motivación para leer, frente a un 30,5% de los hombres.
 
-Aunque estas encuestas no siguen a los mismos estudiantes de PISA y no permiten explicar directamente la caída del rendimiento, plantean la necesidad de considerar dimensiones más profundas y estructurales en nuestra relación con la lectura.
+Este indicador considera la motivación principal para leer distintos tipos de textos, no exclusivamente libros.
 
-## 8. Identidad visual
+Decidimos mantener el mismo formato gráfico utilizado en la visualización anterior para facilitar la comparación y dar continuidad visual al relato.
 
-Mantuvimos una identidad visual común a lo largo de toda la webstory, utilizando fondos claros, tonalidades burdeos y rojas, y una combinación de tipografías con y sin serifas.
+Si las jóvenes parecen mantener una relación favorable con la lectura, ¿qué ocurre cuando observamos la cantidad de libros que declaran leer?
+
+## 8. Una década de cambios: promedio y mediana
+
+**Tipo de visualización:** representación pictográfica interactiva mediante estanterías de libros.
+
+**Fuente:** ECL 2014 y ENPCCL 2024.
+
+**Base procesada:** `tabla_ocio_jovenes.csv`.
+
+**Población analizada:** lectores por ocio de 15 a 19 años, residentes en zonas urbanas, con una cantidad positiva y válida de libros leídos.
+
+Esta visualización representa el promedio y la mediana de libros leídos durante el último año.
+
+En lugar de utilizar un gráfico estadístico convencional, decidimos representar los resultados mediante dos estanterías, una correspondiente a 2014 y otra a 2024.
+
+El objetivo es que el lector pueda observar de manera intuitiva cómo cambia la cantidad de libros entre ambos períodos.
+
+La interacción permite alternar entre:
+
+- Promedio de mujeres.
+- Mediana de mujeres.
+- Promedio de hombres.
+- Mediana de hombres.
+
+Al seleccionar el promedio femenino, la segunda estantería contiene considerablemente más libros que la primera. Sin embargo, al seleccionar la mediana, ocurre lo contrario.
+
+El promedio femenino pasó de 5,4 a 9,7 libros, mientras que la mediana disminuyó de cuatro a tres.
+
+Esta interacción es fundamental para el relato, porque permite que el lector descubra por sí mismo que dos indicadores calculados a partir de los mismos datos pueden comunicar historias diferentes.
+
+## 9. Distribución de la cantidad de libros leídos
+
+**Tipo de visualización:** gráfico de barras interactivo.
+
+**Fuente:** ECL 2014 y ENPCCL 2024.
+
+**Base procesada:** `tabla_distribucion_ocio_jovenes.csv`.
+
+Después de encontrar diferencias entre el promedio y la mediana, decidimos observar la distribución de los libros leídos.
+
+Agrupamos a los lectores en tres categorías:
+
+- Entre uno y dos libros.
+- Entre tres y diez libros.
+- Once libros o más.
+
+Esta agrupación permite identificar los cambios en los extremos y en el centro de la distribución.
+
+Entre las mujeres, la proporción de lectoras de uno o dos libros aumentó del 27,6% al 35,7%, mientras que la de lectoras de once libros o más pasó del 6% al 16,9%.
+
+El usuario puede alternar entre los resultados femeninos y masculinos.
+
+La función de esta visualización es mostrar que el aumento del promedio femenino no representa necesariamente una transformación homogénea de los hábitos lectores.
+
+A partir de este resultado nos preguntamos cuánto influyen las lectoras más intensivas en el promedio general.
+
+## 10. Concentración del volumen de lectura
+
+**Tipo de visualización:** cuadrículas pictográficas interactivas.
+
+**Fuente:** ENPCCL 2024.
+
+**Base procesada:** `tabla_concentracion_lectora.csv`.
+
+Esta visualización presenta uno de los principales hallazgos obtenidos mediante nuestro procesamiento de los registros individuales de la encuesta.
+
+Calculamos qué proporción de lectores declaró haber leído más de 24 libros durante el último año y qué porcentaje del volumen estimado de libros correspondía a este grupo.
+
+Entre las mujeres, encontramos que aproximadamente el 6% de las lectoras concentra cerca del 50% del volumen estimado de libros leídos.
+
+Decidimos utilizar dos cuadrículas de cien unidades para representar visualmente la diferencia entre la proporción de lectoras y la proporción de libros.
+
+Las unidades coloreadas permiten dimensionar la concentración sin depender exclusivamente de la lectura de los porcentajes. La representación gráfica utiliza valores redondeados, mientras que los porcentajes permiten consultar las estimaciones con mayor precisión.
+
+El usuario también puede seleccionar los resultados masculinos.
+
+Esta visualización permite comprender por qué una proporción reducida de lectores puede tener una influencia considerable en el promedio.
+
+## 11. Ejercicio interactivo de sensibilidad
+
+**Tipo de visualización:** estanterías interactivas con escenarios hipotéticos.
+
+**Fuente:** ECL 2014 y ENPCCL 2024.
+
+**Base procesada:** `tabla_sensibilidad.csv`.
+
+A partir del hallazgo anterior, quisimos observar qué ocurriría con el promedio femenino si redujéramos la influencia de las cantidades más elevadas.
+
+Diseñamos tres escenarios:
+
+- Promedio original, sin límite.
+- Promedio con un máximo de 50 libros por persona.
+- Promedio con un máximo de 24 libros por persona.
+
+Los límites fueron aplicados a ambas encuestas, manteniendo a todas las personas consideradas en el análisis.
+
+Los resultados muestran que el crecimiento del promedio pasa del 78,4% original al 33,7% con un máximo de 50 libros y al 16,1% con un máximo de 24.
+
+Recuperamos el recurso de las estanterías utilizado anteriormente para mantener la continuidad visual y facilitar la comparación.
+
+La interacción permite que el lector participe en el ejercicio, seleccione distintos escenarios y observe cómo se modifica el resultado.
+
+No buscamos cuestionar la veracidad de las respuestas ni establecer una cantidad adecuada de libros. El objetivo es mostrar la sensibilidad del promedio frente a las cantidades más elevadas.
+
+## 12. ¿Todos los libros cuentan la misma historia?
+
+**Tipo de recurso:** collages de portadas literarias.
+
+Después de analizar la cantidad de libros leídos, decidimos cuestionar qué significa contabilizar un libro como una unidad.
+
+Incorporamos dos collages: uno compuesto por clásicos literarios y otro por novelas nacidas en Wattpad.
+
+La intención es abrir una reflexión sobre las distintas experiencias lectoras y sobre aspectos que quedan fuera de los indicadores cuantitativos, como la extensión, la complejidad y la profundidad de la lectura.
+
+No buscamos establecer que un tipo de literatura sea superior a otro.
+
+Las portadas seleccionadas son ejemplos ilustrativos. Las encuestas no permiten identificar qué títulos específicos leyeron las jóvenes ni evaluar su dificultad.
+
+Este recurso funciona como una transición entre el análisis de la cantidad de libros y la discusión sobre la comprensión lectora.
+
+## 13. Dificultades lectoras autopercibidas
+
+**Tipo de visualización:** gráfico de barras comparativo e interactivo.
+
+**Fuente:** ENPCCL 2024.
+
+**Base procesada:** `tabla_percepcion_jovenes.csv`.
+
+**Población analizada:** jóvenes de 15 a 29 años de nivel socioeconómico medio.
+
+Esta visualización permite explorar cinco dimensiones:
+
+- Comprensión.
+- Concentración.
+- Paciencia.
+- Ritmo de lectura.
+- Visión.
+
+Encontramos que las mujeres declaran menos dificultades de concentración y paciencia que los hombres.
+
+Sin embargo, las dificultades autopercibidas de comprensión presentan porcentajes muy similares: un 11,2% entre las mujeres y un 10,6% entre los hombres.
+
+Decidimos cerrar el recorrido de visualizaciones con este resultado porque permite recuperar la pregunta inicial del reportaje desde otra perspectiva.
+
+Quizás disfrutar de la lectura, leer frecuentemente y comprender lo leído sean dimensiones que no siempre avanzan juntas.
+
+Es importante considerar que estos indicadores corresponden a percepciones personales y no a evaluaciones de competencias lectoras.
+
+## 14. Identidad visual
+
+Mantuvimos una identidad visual común a lo largo de toda la webstory, utilizando fondos claros y tonalidades burdeos, rojas y coral.
 
 Las tipografías con serifas se utilizan principalmente en los titulares y las cifras destacadas, mientras que las tipografías sin serifas facilitan la lectura de los textos, las etiquetas y los datos.
 
-Buscamos que las visualizaciones se integraran al relato y no parecieran elementos independientes. Por eso evitamos sobrecargar los gráficos con colores, decoraciones o información que no fuera necesaria para comprender los resultados.
+Buscamos que las visualizaciones se integraran al relato y no parecieran elementos independientes.
 
-## 9. Interactividad
+La incorporación de estanterías, cuadrículas y portadas literarias responde a nuestra intención de construir un lenguaje visual relacionado directamente con el tema de la investigación.
 
-La interactividad cumple una función exploratoria dentro de nuestra propuesta.
+## 15. Interactividad y recorrido narrativo
 
-Los filtros permiten que el lector no se limite a observar el caso que seleccionamos, sino que pueda comparar distintos quintiles, períodos y grupos.
+La interactividad cumple una función exploratoria y narrativa dentro de nuestra propuesta.
 
-De esta manera, presentamos una lectura inicial guiada por nuestro hallazgo periodístico, pero también entregamos al usuario la posibilidad de explorar los datos por su cuenta.
+En las primeras visualizaciones, permite comparar quintiles, períodos y grupos.
 
-## 10. Procesamiento de datos y desarrollo
+Posteriormente, adquiere un papel más importante: el lector puede alternar entre el promedio y la mediana, explorar la distribución de libros y modificar los límites utilizados en el análisis de sensibilidad.
 
-El procesamiento de las bases de datos se realizó mediante Python en Google Colab. A partir de este trabajo obtuvimos tablas que permitieron comparar los resultados según género, nivel socioeconómico y año.
+Estas interacciones no fueron incorporadas únicamente como recursos técnicos. Buscamos que cada una permitiera descubrir algo que no necesariamente resultaba evidente al observar una cifra aislada.
 
-El desarrollo de la webstory se realizó utilizando HTML, CSS y JavaScript.
+La historia comienza con una pregunta sobre las brechas de comprensión lectora y termina cuestionando los indicadores que utilizamos para describir los hábitos lectores.
 
-En esta entrega incorporamos los archivos de código, las tablas procesadas y las imágenes referenciales de las visualizaciones, con el objetivo de documentar el proceso de trabajo.
+## 16. Procesamiento de datos y desarrollo
+
+El procesamiento de las bases de datos se realizó mediante Python en Google Colab, utilizando Pandas.
+
+Para PISA trabajamos con estimaciones previamente procesadas, a partir de las cuales calculamos las brechas y variaciones presentadas en el reportaje.
+
+En las encuestas de comportamiento lector trabajamos con registros individuales y aplicamos los factores de expansión para calcular promedios, medianas, porcentajes y distribuciones ponderadas.
+
+También desarrollamos los análisis de concentración y sensibilidad.
+
+Los resultados fueron exportados en formato CSV.
+
+Para el desarrollo de las visualizaciones utilizamos Altair, SVG, HTML y JavaScript. La identidad visual y la disposición de los elementos fueron implementadas mediante CSS.
 
 - [Bases de datos procesadas](base_datos/)
-- [Código y notebook de procesamiento](codigo/)
+- [Notebook definitivo](codigo/Investigacion_lectura_Chile.ipynb)
 - [Imágenes de las visualizaciones](imagenes/)
+- [Código de la webstory](../../docs/index.html)
+- [Webstory publicada](https://jacintabulnes.github.io/pisa-chile-educacion/)
 
-## 11. Limitaciones del análisis
+## 17. Limitaciones del análisis
 
-Los resultados permiten identificar cambios y diferencias entre grupos, pero no establecer relaciones causales directas.
+Las visualizaciones presentan resultados descriptivos y exploratorios.
 
-La comparación entre 2018 y 2022 permite observar lo ocurrido antes y después del período de interrupciones educativas asociado a la pandemia, pero no atribuir exclusivamente a esta los cambios en el rendimiento.
+Las comparaciones de PISA están sujetas a incertidumbre estadística y no permiten afirmar que todas las diferencias observadas sean significativas.
 
-Asimismo, las encuestas de hábitos lectores corresponden a fuentes distintas de PISA, por lo que su incorporación tiene una finalidad complementaria y contextual.
+Las encuestas de comportamiento lector presentan diferencias metodológicas y no siguen a las mismas personas a lo largo del tiempo.
 
-Las diferencias de puntajes y porcentajes presentadas corresponden a cambios observados. Su significancia estadística requiere considerar los errores de estimación correspondientes.
+Además, las poblaciones analizadas en PISA y en las encuestas culturales son distintas.
 
-## 12. Conclusión
+Por lo tanto, las visualizaciones no permiten establecer una relación causal entre los hábitos lectores y el rendimiento escolar.
 
-La disminución de las brechas de comprensión lectora en Chile no necesariamente refleja una mejora en los aprendizajes.
+El análisis de sensibilidad representa escenarios hipotéticos y no una corrección de las respuestas originales.
 
-Lo ocurrido en el tercer quintil muestra que parte de esta reducción responde al retroceso de quienes anteriormente obtenían mejores resultados.
+## 18. Conclusión
 
-A través de las visualizaciones buscamos comunicar esta paradoja y mostrar que, más allá de las diferencias de género y nivel socioeconómico, existe un problema de fondo relacionado con el deterioro de las competencias lectoras.
+Durante el desarrollo del proyecto comprendimos que una visualización no solo permite comunicar un resultado, sino también cuestionar la manera en que estamos interpretando los datos.
+
+La comparación entre el promedio y la mediana, el análisis de la distribución y el ejercicio de sensibilidad nos permitieron encontrar aspectos de los hábitos lectores que inicialmente no habíamos considerado.
+
+A través de estos recursos buscamos que el lector participe en el mismo recorrido de descubrimiento que realizamos durante nuestra investigación.
+
+Más que entregar una respuesta definitiva sobre la comprensión lectora en Chile, nuestra propuesta busca abrir preguntas sobre quiénes están leyendo más, qué están leyendo y qué significa comprender lo que leen.
